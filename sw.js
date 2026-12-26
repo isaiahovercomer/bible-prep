@@ -1,5 +1,5 @@
 // 離線快取。改版時把 VERSION 跟著 js/i18n.js 的版本號一起改，舊快取就會清掉。
-const VERSION = 'prep-1.3.0';
+const VERSION = 'prep-1.4.0';
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/app.js', 'js/stage.js', 'js/scenes.js', 'js/geo.js', 'js/i18n.js', 'js/gen-hans.js', 'js/data-langs.js', 'js/data-concepts.js', 'js/speech.js', 'js/quiz.js', 'js/occ.js',
   'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'fonts/ILGreek-Regular.woff2', 'fonts/ILHebrew-Regular.woff2',

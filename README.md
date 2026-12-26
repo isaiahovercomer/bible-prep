@@ -12,7 +12,7 @@
 | --- | --- |
 | `index.html`、`css/app.css` | 頁面外框與樣式 |
 | `js/data-concepts.js` | 60 個「概念」：名稱、判別條件、跨語言觀察、容易混淆的概念、希臘文字首例字、代表經節、恢復本裏連用的介系詞（`CHAINS`） |
-| `js/data-langs.js` | 26 種語言的詞彙表（每格：`詞|拼音|文法|聖經出處鍵`） |
+| `js/data-langs.js` | 28 種語言的詞彙表（每格：`詞|拼音|文法|聖經出處鍵`） |
 | `js/scenes.js` | 每個概念的 3D 場景，以及「方位全圖」 |
 | `js/stage.js`、`js/geo.js` | 3D 引擎：鏡頭、鍵盤、標籤、縮圖 |
 | `js/app.js`、`js/quiz.js`、`js/occ.js`、`js/speech.js` | 各頁面、測驗、聖經出處、發音與語音辨識 |

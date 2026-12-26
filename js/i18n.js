@@ -1,7 +1,7 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.3.0';
+export const VERSION = '1.4.0';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
@@ -123,6 +123,9 @@ export const THEMES = [
   { id: 'pop', zh: '可愛科普', en: 'Cute science', sub: { zh: '淺色・可愛', en: 'light · cute' }, bar: '#fff8f3', light: true, sw: ['#d6f1fd', '#54c4f0', '#ffb703'] },
 ];
 export const WHATS_NEW = [
+  { v: '1.4.0', date: '2026-12-27', items: [
+    ['新增寮文和柬埔寨文（高棉文），60 個概念都有對應的詞和拼音。加上原有的泰文、越南文、日文、韓文，現在共 28 種語言；到右上角「語言」勾選，就能並排對照。', 'Added Lao and Khmer, with words and romanization for all 60 concepts. Together with Thai, Vietnamese, Japanese and Korean there are now 28 languages — tick them under “Languages” to compare side by side.'],
+  ] },
   { v: '1.3.0', date: '2026-12-27', items: [
     ['新增三種主題，連 3D 動畫一起換色：黑板（深色・經典科學）、教科書（淺色・經典科學，方格紙上的紅球與藍方塊）、可愛科普（淺色，小球有一張臉）。原本的星空藍仍是預設，到「更多 → 主題」切換，下次打開會記得。', 'Three new themes that recolor the 3D scenes as well: Chalkboard (dark, classic science), Textbook (light, classic science — a red ball and a blue block on graph paper) and Cute science (light — the ball has a little face). Night blue remains the default; switch under More → Theme, and your choice is remembered.'],
   ] },
