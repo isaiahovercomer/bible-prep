@@ -301,3 +301,60 @@ table.mini{border-collapse:collapse;font-size:13px}table.mini th{text-align:star
 #inapp span{flex:1;min-width:0}
 #inapp a{flex:none;white-space:nowrap;background:var(--gold);color:var(--on-gold);text-decoration:none;font-weight:700;border-radius:99px;padding:4px 12px}
 #inapp button{flex:none;width:30px;height:30px;border-radius:50%;border:none;background:none;color:var(--muted);font-size:18px;line-height:1}
+
+/* 經節頁 */
+.refbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin:8px 0 12px}
+.refpick{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px}
+.refpick select{min-width:0;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--strong);padding:0 8px}
+.refgo{display:flex;gap:6px;margin-top:8px}.refgo .search{margin:0;flex:1;min-width:0;height:40px;background:var(--bg2)}.refgo .btn{flex:none}
+.refex{margin-top:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.refex::-webkit-scrollbar{display:none}.refex button{flex:none}
+.refbox{margin-top:0}.refp{padding-top:10px}
+.refwords{margin:10px 0 4px}
+.refwords>span.hit{cursor:pointer;border-radius:8px}
+.refwords>span.hit b em,.rhead b em,.rparts em{color:var(--gold);font-style:normal}
+.refwords>span.hit:not(.on){box-shadow:inset 0 -2px rgba(var(--gold-rgb),.55)}
+.refwords>span.sel{background:rgba(var(--gold-rgb),.2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.ritem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.ritem.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.14)}
+.rhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rhead b{font-weight:400;font-size:23px;line-height:1.4;color:var(--strong)}.rhead b:lang(el){font-family:"IL Greek","Gentium Plus",serif}.rhead b:lang(he){font-family:"IL Hebrew","Ezra SIL",serif;font-size:27px}
+.rk{font-size:11px;border-radius:99px;padding:0 8px;background:var(--card2);color:var(--muted);align-self:center}
+.ritem.px .rk{background:rgba(var(--gold-rgb),.16);color:var(--gold)}
+.case{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+.rparts{font-size:14px;margin:4px 0;color:var(--cream)}.rparts b{font-weight:400;font-size:17px;color:var(--strong)}.rparts b:lang(el),.rparts em:lang(el),.rpre>b{font-family:"IL Greek","Gentium Plus",serif}
+.rparts em{font-size:18px}.rparts .rcv{color:var(--text)}.rparts.note{color:var(--muted);font-size:13px}
+.rcon{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rchip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--tint);border-radius:12px;padding:3px 10px 3px 3px;font-size:13px;color:var(--text)}
+.rchip.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.16)}
+.rpre{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.rpre>b{font-weight:400;font-size:19px;color:var(--gold)}
+.rlinks{margin-top:8px}
+
+/* 介系詞比較 */
+.seg{display:flex;gap:0;margin:2px 0 12px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
+.seg a{flex:1;text-align:center;padding:7px 8px;font-size:14px;color:var(--muted);text-decoration:none}
+.seg a.on{background:var(--gold);color:var(--on-gold);font-weight:700}
+.cmpsel{margin-bottom:8px}.cmpsel .add{border-style:dashed}
+.cmpsets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding-bottom:2px}.cmpsets::-webkit-scrollbar{display:none}.cmpsets button{flex:none;font-size:12px}
+.cmpgrid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmpgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.cmpgrid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:520px){.cmpgrid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmpcol{display:flex;flex-direction:column;gap:2px;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 6px 10px;min-width:0}
+.cmppic{width:100%;aspect-ratio:1;border-radius:12px;background:var(--thumb-bg);object-fit:cover}
+.cmpcol b{color:var(--strong);font-size:15px;line-height:1.3;margin-top:4px}.cmpcol small{line-height:1.4}
+.cmplegend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:4px 0 8px}
+.cmplegend .k{width:14px;height:14px;border-radius:4px;display:inline-block;margin-inline-start:6px}.k.same{background:var(--ok-bg);border:1px solid var(--ok)}.k.diff{background:rgba(var(--gold-rgb),.3);border:1px solid var(--gold)}
+.cmptab{display:grid;gap:4px;overflow-x:auto}
+.cmprow{display:grid;grid-template-columns:minmax(84px,.8fr) repeat(var(--n),minmax(0,1fr));gap:4px;align-items:stretch;min-width:calc(84px + var(--n)*74px)}
+.cmprow>span{padding:6px 8px;border-radius:8px;font-size:14px;line-height:1.4;background:var(--card);min-width:0;overflow-wrap:anywhere}
+.cmprow.head>span{background:none;font-size:12px;color:var(--muted);font-weight:600;padding-bottom:0}
+.cmprow .lab{font-size:13px;color:var(--cream);display:flex;flex-direction:column;justify-content:center}.cmprow .lab small{font-size:11px}
+.cmprow.same>span:not(.lab){background:var(--ok-bg);box-shadow:inset 3px 0 var(--ok)}
+.cmprow.diff>span:not(.lab){background:rgba(var(--gold-rgb),.2);box-shadow:inset 3px 0 var(--gold);color:var(--strong);font-weight:600}
+.cmprow.shared .lab small{color:var(--gold)}
+.cw{display:block;background:none;border:none;padding:0;text-align:start;color:var(--strong);font-size:16px;line-height:1.45;overflow-wrap:anywhere}.cw.sh{color:var(--gold);font-weight:700}
+.cmptab.words span:lang(el) .cw{font-family:"IL Greek","Gentium Plus",serif;font-size:18px}.cmptab.words span:lang(he) .cw{font-family:"IL Hebrew","Ezra SIL",serif;font-size:21px}
+.cmpsum p{margin:8px 0;font-size:14px}.cmpsum b.same{color:var(--ok)}.cmpsum b.diff{color:var(--gold)}
+.cmpact{margin-top:16px}
+.cmpshot img{width:100%;border-radius:10px;border:1px solid var(--line);margin:8px 0}
+.cmppick h3{margin:10px 0 6px}
+@media (max-width:430px){.brand{font-size:14px;gap:6px}.brand img{width:26px;height:26px}.top{gap:6px;padding-inline:10px 8px}.pill{padding:0 10px}}

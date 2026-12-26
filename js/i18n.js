@@ -1,15 +1,15 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.4.1';
+export const VERSION = '1.5.0';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
 export const STR = {
-  app: ['主恢復聖經介係詞互動學習', 'Bible Prepositions in 3D'],
+  app: ['主恢復多語言介係詞互動學習', 'Multilingual Prepositions in 3D'],
   appShort: ['介係詞 3D', 'Prepositions 3D'],
   tagline: ['用 3D 動畫看懂各種語言的介係詞', 'See the prepositions of many languages in animated 3D'],
-  'tab.learn': ['學習', 'Learn'], 'tab.map': ['全圖', 'Map'], 'tab.table': ['對照', 'Compare'], 'tab.quiz': ['測驗', 'Quiz'], 'tab.more': ['更多', 'More'],
+  'tab.learn': ['學習', 'Learn'], 'tab.map': ['全圖', 'Map'], 'tab.ref': ['經節', 'Verse'], 'tab.table': ['對照', 'Compare'], 'tab.quiz': ['測驗', 'Quiz'], 'tab.more': ['更多', 'More'],
   langs: ['語言', 'Languages'],
   pickLangs: ['選擇要學習、比對的語言（可複選）', 'Choose the languages to learn and compare'],
   pickHint: ['選兩種以上，就會並排在一起對照。之後隨時可以按右上角的「語言」更改。', 'Pick two or more to see them side by side. You can change this any time with the Languages button.'],
@@ -20,6 +20,22 @@ export const STR = {
   'l.tr': ['主體', 'figure'], 'l.lm': ['參照物', 'reference'], 'l.speaker': ['說話者', 'speaker'], 'l.listener': ['聽者', 'listener'], 'l.observer': ['觀察者', 'observer'],
   'l.event': ['事件', 'event'], 'l.time': ['時間 →', 'time →'], 'l.now': ['現在', 'now'], 'l.limit': ['期限', 'time limit'], 'l.facing': ['正面朝這邊', 'facing this way'], 'l.means': ['憑藉', 'the means'], 'l.pattern': ['樣式', 'pattern'],
   'more.theme': ['主題', 'Theme'],
+  'cmp.tabLang': ['各語言對照表', 'Languages table'], 'cmp.tabCmp': ['介系詞比較', 'Compare prepositions'], 'cmp.title': ['介系詞比較', 'Compare prepositions'],
+  'cmp.lead': ['把兩到四個介系詞擺在一起：圖並排，逐項標出相同和不同的地方，也看各種語言是用同一個字還是分開的字。', 'Put two to four prepositions side by side: pictures, a point-by-point list of what is the same and what differs, and whether each language uses one word or separate words.'],
+  'cmp.add': ['加一個', 'Add'], 'cmp.change': ['重新選', 'Choose again'], 'cmp.remove': ['拿掉', 'Remove'], 'cmp.min': ['至少要選兩個。', 'Choose at least two.'], 'cmp.max': ['最多比四個。', 'Four at most.'], 'cmp.open': ['看這個概念的動畫', 'See this concept’s animation'],
+  'cmp.same': ['相同', 'same'], 'cmp.diff': ['不同', 'different'], 'cmp.sameAt': ['相同的地方：', 'The same: '], 'cmp.diffAt': ['不同的地方：', 'Different: '], 'cmp.noDiff': ['這幾項都相同；差別在下面各語言的用字。', 'These points are all the same; the difference lies in the wording below.'],
+  'cmp.h.feat': ['逐項對照', 'Point by point'], 'cmp.h.words': ['各語言怎麼說', 'How each language says it'], 'cmp.wordsHint': ['金色的字表示這種語言用同一個字表達不只一個概念；點任何一個字可以聽發音。', 'Gold words are used by that language for more than one of these concepts. Tap a word to hear it.'],
+  'cmp.oneWord': ['有共用的字', 'shares a word'], 'cmp.apart': ['分開的字', 'separate words'], 'cmp.save': ['把這一頁存成圖片', 'Save this comparison as an image'], 'cmp.saved': ['比較圖', 'Comparison image'],
+  'cmp.savedHint': ['按「下載」存到手機或電腦；如果按了沒反應，長按圖片也可以儲存。', 'Tap Download to keep it. If nothing happens, press and hold the image to save it.'], 'cmp.download': ['下載', 'Download'], 'cmp.share': ['分享', 'Share'],
+  'cmp.pick': ['選要比較的介系詞', 'Choose prepositions to compare'], 'cmp.pickHint': ['選兩到四個（已選 {0} 個）。', 'Choose two to four ({0} chosen).'], 'cmp.fromLearn': ['把這幾個擺在一起比較', 'Compare these side by side'],
+  'cmp.note': ['「逐項對照」是本站為了教學所作的整理，用來抓住大方向；實際用法仍要看上下文。', 'The point-by-point list is this site’s own teaching summary; actual usage depends on context.'],
+  'ref.title': ['從經節查介系詞', 'Look up a verse'], 'ref.lead': ['選一節經文，看裏面用了哪些介系詞，以及哪些字是用介系詞作字首組成的（例如「先見」πρόγνωσις 的 πρό）。', 'Pick a verse to see its prepositions — and the words built on a prepositional prefix, such as πρό in πρόγνωσις “foreknowledge”.'],
+  'ref.book': ['書卷', 'Book'], 'ref.ch': ['章', 'Chapter'], 'ref.v': ['節', 'Verse'], 'ref.ot': ['舊約', 'Old Testament'], 'ref.nt': ['新約', 'New Testament'], 'ref.ph': ['直接輸入：彼前一2、約3:16、1Pet 1:2', 'Type a reference: John 3:16, 1Pet 1:2'], 'ref.go': ['查', 'Go'],
+  'ref.bad': ['看不懂這個出處，請用「彼前一2」或「約3:16」的寫法。', 'That reference was not understood. Try “John 3:16” or “1Pet 1:2”.'], 'ref.prev': ['上一節', 'Previous verse'], 'ref.next': ['下一節', 'Next verse'],
+  'ref.tap': ['點有顏色的字，或點下面的小圖，上面就播放那個介系詞的動畫。', 'Tap a colored word, or a small picture below, to play that preposition’s animation.'], 'ref.items': ['這一節裏的介系詞與字首（{0}）', 'Prepositions and prefixes in this verse ({0})'],
+  'ref.none': ['這一節沒有本站收錄的介系詞，也沒有用介系詞作字首的字。', 'No prepositions covered here, and no words with a prepositional prefix, in this verse.'], 'ref.prep': ['介系詞', 'preposition'], 'ref.pfx': ['字首', 'prefix'],
+  'ref.rcv': ['　恢復本常譯：', ''], 'ref.root': ['字根', 'a root'], 'ref.via': ['經由', 'via'], 'ref.all': ['看這一節所有的介系詞', 'All prepositions in this verse'],
+  'ref.src': ['原文與英文簡釋出自 STEPBible（CC BY 4.0）；字首的組成依 Strong 字典的字源，個別的字學者看法不一；「恢復本常譯」是整本新約統計出來最常見的譯法，不一定就是這一節的譯法，請按上面的按鈕對照經文。', 'Original text and English glosses: STEPBible (CC BY 4.0). Prefix analysis follows the etymologies in Strong’s dictionary; scholars differ on some words.'],
   'inapp.line': ['你在 LINE 裏面開啟，發音和麥克風可能不能用。', 'Opened inside LINE: sound and the microphone may not work here.'], 'inapp.other': ['你在 App 內建的瀏覽器裏，發音和麥克風可能不能用；請從選單選「以瀏覽器開啟」。', 'This is an in-app browser: sound and the microphone may not work. Choose “Open in browser” from the menu.'], 'inapp.open': ['改用瀏覽器', 'Open in browser'],
   noTTS: ['這個瀏覽器不支援發音，請改用 Chrome 或 Safari 開啟。', 'This browser cannot speak. Please open the page in Chrome or Safari.'], newVersion: ['有新版本，重新整理後生效。', 'A new version is ready — reload to use it.'],
   'chains': ['恢復本裏連用的介系詞', 'Prepositions used together'], 'chainsHint': ['同一節裏接連用了幾個介系詞，各有所指。點任何一個，就看它的動畫。', 'Several prepositions stand side by side in one verse, each with its own sense. Tap one to see its animation.'], 'openIL': ['在原文聖經打開這一節', 'Open this verse in the interlinear Bible'],
@@ -125,6 +141,12 @@ export const THEMES = [
   { id: 'pop', zh: '可愛科普', en: 'Cute science', sub: { zh: '淺色・可愛', en: 'light · cute' }, bar: '#fff8f3', light: true, sw: ['#d6f1fd', '#54c4f0', '#ffb703'] },
 ];
 export const WHATS_NEW = [
+  { v: '1.5.0', date: '2026-12-27', items: [
+    ['新增「經節」頁：選書卷、章、節，或直接輸入「彼前一2」「約3:16」，就列出這一節裏的介系詞，點了上面播放它的動畫。', 'New “Verse” page: choose a book, chapter and verse — or type “John 3:16” — to list the prepositions in that verse and play their animations.'],
+    ['用介系詞作字首組成的字也會標出來並拆開：例如彼前一2「先見」πρόγνωσις ＝ πρό ＋ γινώσκω，彼後一2「充分認識」ἐπίγνωσις ＝ ἐπί ＋ γινώσκω；新約共收 1,500 多個這樣的字，附字根、恢復本常見譯法，並連到那個介系詞的動畫和所有出處。', 'Words built on a prepositional prefix are marked and taken apart — πρόγνωσις = πρό + γινώσκω (1 Pet. 1:2), ἐπίγνωσις = ἐπί + γινώσκω (2 Pet. 1:2); over 1,500 such New Testament words, each linked to the preposition’s animation and occurrences.'],
+    ['新增「介系詞比較」（在「對照」頁上方切換，或從學習頁「容易混淆的概念」進入）：兩到四個介系詞的圖並排，逐項標出相同和不同（動或靜、位置、接觸、方向、邊界…），並標出各語言是共用一個字還是分開的字；可以整頁存成一張圖片。', 'New “Compare prepositions” (switch at the top of the Compare page, or from “Easily confused” on a concept): pictures of two to four prepositions side by side, a point-by-point list of what is the same and what differs, and which languages share one word — all of which can be saved as a single image.'],
+    ['希伯來文的前綴介系詞（בְּ、לְ、מִ…）在舊約經節裏同樣會標出來。網站名稱改為「主恢復多語言介係詞互動學習」。', 'Hebrew prefixed prepositions (בְּ, לְ, מִ …) are marked in Old Testament verses too.'],
+  ] },
   { v: '1.4.0', date: '2026-12-27', items: [
     ['新增寮文和柬埔寨文（高棉文），60 個概念都有對應的詞和拼音。加上原有的泰文、越南文、日文、韓文，現在共 28 種語言；到右上角「語言」勾選，就能並排對照。', 'Added Lao and Khmer, with words and romanization for all 60 concepts. Together with Thai, Vietnamese, Japanese and Korean there are now 28 languages — tick them under “Languages” to compare side by side.'],
   ] },

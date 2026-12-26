@@ -71,8 +71,9 @@ export async function renderOcc(panel, key, q = {}) {
   // 經文視窗：原文取自本站的精簡逐章檔（STEPBible，CC BY 4.0）；恢復本經文不存放在本站，按鈕連到原文對照聖經。
   async function openVerse(osis, ch, v) {
     const b = B[osis]; const title = h('h2', {}, `${bookName(b)} ${ch}:${v}`); const rtl = b.t !== 'NT';
-    const link = () => h('p', {}, h('a', { class: 'btn primary', href: `${IL}#${osis}.${ch}.${v}`, target: '_blank', rel: 'noopener' }, t('occ.open')));
-    const box = h('div', { class: 'verse' }, title, h('p', { class: 'small' }, t('occ.loading'))); sheet(box);
+    let close = () => {};
+    const link = () => h('p', {}, h('a', { class: 'btn primary', href: `${IL}#${osis}.${ch}.${v}`, target: '_blank', rel: 'noopener' }, t('occ.open')), ' ', h('a', { class: 'btn', href: `#/ref/${osis}.${ch}.${v}`, onclick: () => close() }, t('ref.all')));
+    const box = h('div', { class: 'verse' }, title, h('p', { class: 'small' }, t('occ.loading'))); close = sheet(box);
     try {
       const chap = await getJSON(`data/v/${osis}/${ch}.json`); const ws = chap[v]; if (!ws) throw new Error('no verse');
       const hit = ws.map((w) => match({ s: w[1], m: w[3] ? 'A' : '' })); const lg = rtl ? 'he' : 'el';

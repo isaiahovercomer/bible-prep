@@ -423,3 +423,35 @@ export const CHAINS = [
     { g: 'εἰς', c: 'into', zh: '浸入…的名裏', en: 'into the name', role: { zh: '聯合（太二八19、徒八16）', en: 'union (Matt. 28:19; Acts 8:16)' } },
     { g: 'ἐπί', c: 'basis', zh: '靠…的名', en: 'upon the name', role: { zh: '立場（徒二38）', en: 'the ground (Acts 2:38)' } }] },
 ];
+
+// ───────── 比較用的特徵：把每個概念拆成幾個可以逐項對照的面向 ─────────
+export const FEAT_DIMS = [
+  { id: 'mot', zh: '動或靜', en: 'Static or moving' }, { id: 'reg', zh: '主體在哪裏', en: 'Where the figure is' }, { id: 'con', zh: '有沒有接觸', en: 'Contact' },
+  { id: 'dir', zh: '方向', en: 'Direction' }, { id: 'bnd', zh: '跨過邊界', en: 'Crossing a boundary' }, { id: 'lm', zh: '參照物被看成', en: 'The reference is seen as' }, { id: 'foc', zh: '著重在', en: 'Focus' },
+];
+export const FEAT_VALS = {
+  mot: { s: ['靜態（所在）', 'static (location)'], m: ['動態（移動）', 'moving'], '-': ['不分動靜', 'either'] },
+  reg: { in: ['裏面', 'inside'], on: ['表面上', 'on the surface'], above: ['上方', 'above'], below: ['下方', 'below'], side: ['旁邊', 'at the side'], front: ['前面', 'in front'], back: ['後面', 'behind'], around: ['四周', 'all around'], between: ['兩者之間', 'between two'], among: ['一群當中', 'among many'],
+    out: ['外面', 'outside'], opp: ['對面', 'opposite'], near: ['附近', 'near'], far: ['遠處', 'far away'], at: ['就在那一點', 'at the point'], beyond: ['另一邊', 'on the far side'], before: ['之前', 'earlier'], after: ['之後', 'later'], during: ['期間之內', 'within the span'], '-': ['不限', 'any'] },
+  con: { y: ['接觸', 'touching'], n: ['不接觸', 'not touching'], x: ['不一定', 'either'], '-': ['不適用', 'n/a'] },
+  dir: { to: ['朝向參照物', 'toward it'], from: ['離開參照物', 'away from it'], via: ['穿越或經過', 'through or past it'], along: ['順著它', 'along it'], up: ['向上', 'upward'], down: ['向下', 'downward'], '-': ['沒有方向', 'none'] },
+  bnd: { in: ['進到裏面', 'goes in'], out: ['從裏面出來', 'comes out'], thru: ['進去又出來', 'in and out again'], cross: ['從一邊到另一邊', 'from one side to the other'], no: ['不跨過', 'none'], '-': ['不適用', 'n/a'] },
+  lm: { box: ['容器（有裏外）', 'a container'], surf: ['一個面', 'a surface'], obj: ['一個物體', 'an object'], face: ['有正面的物體', 'an object with a front'], pt: ['一個點', 'a point'], line: ['一長條', 'a line or strip'], two: ['兩個東西', 'two things'], many: ['一群', 'a group'],
+    time: ['時間', 'a time'], abs: ['人或事', 'a person or matter'], spk: ['說話的人', 'the speaker'], mov: ['移動中的對象', 'a moving thing'], '-': ['沒有特定參照物', 'none in particular'] },
+  foc: { state: ['所在的位置', 'the location'], end: ['終點', 'the endpoint'], start: ['起點', 'the starting point'], link: ['起點，且仍相連', 'the start, still linked'], path: ['經過的路線', 'the route'], limit: ['界限', 'the limit'], comp: ['同伴、聯合', 'company'], lack: ['缺少', 'absence'],
+    means: ['憑藉、管道', 'means'], benefit: ['受益者、目的', 'beneficiary, purpose'], sub: ['取代', 'replacement'], std: ['標準', 'standard'], opp: ['對立', 'opposition'], topic: ['主題', 'topic'], source: ['源頭', 'source'], result: ['歸宿、結果', 'goal, result'], cause: ['原因', 'cause'],
+    basis: ['根基、立場', 'basis'], exceed: ['超過標準', 'exceeding'], each: ['逐一', 'one by one'], excl: ['排除在外', 'exclusion'], near: ['靠近說話者', 'near the speaker'], mid: ['靠近聽者', 'near the listener'], far: ['離兩人都遠', 'far from both'] },
+};
+// 每個概念：動靜 位置 接觸 方向 邊界 參照物 著重
+export const FEATS = {
+  in: 's in x - no box state', on: 's on y - no surf state', above: 's above n - no obj state', under: 's below x - no obj state', beside: 's side x - no obj state', near: 's near n - no obj state', far: 's far n - no obj state',
+  front: 's front n - no face state', behind: 's back n - no face state', between: 's between n - no two state', among: 's among x - no many state', around: 's around n - no obj state', outside: 's out n - no box state', opposite: 's opp n - no face state', at: 's at x - no pt state', beyond: 's beyond n - no obj state',
+  into: 'm in x to in box end', outof: 'm out x from out box start', onto: 'm on y to no surf end', off: 'm on n from no surf start', to: 'm at x to no pt end', from: 'm near x from no pt start', fromwith: 'm side x from no obj link', through: 'm in x via thru box path',
+  across: 'm on y via cross surf path', along: 'm side x along no line path', over: 'm above n via cross obj path', up: 'm - - up no - path', down: 'm - - down no - path', past: 'm side n via no obj path', upto: 'm at x to no pt limit', follow: 'm back n along no mov path',
+  t_before: '- before - - - time state', t_after: '- after - - - time state', t_during: '- during - - - time state', t_until: '- before - to - time limit', t_since: '- after - from - time start', t_within: '- during - - - time limit',
+  with: '- side x - - abs comp', without: '- out - - - abs lack', by: '- - - via - abs means', for: '- - - to - abs benefit', instead: '- at - - - abs sub', according: '- - - along - abs std', against: '- opp y to - abs opp', about: '- around - - - abs topic',
+  source: 'm out x from out box source', unto: 'm in x to in box result', because: '- - - from - abs cause', basis: 's on y - no surf basis', morethan: 's above n - no obj exceed', each: 'm at - to no many each', except: 's out n - no many excl',
+  this: 's near - - - spk near', that_mid: 's - - - - spk mid', that_far: 's far - - - spk far', here: 's at - - - spk near', there: 's far - - - spk far', come: 'm near - to no spk end', go: 'm far - from no spk start',
+};
+// 常被拿來比的幾組
+export const CMP_SETS = [['in', 'into'], ['on', 'above', 'over'], ['from', 'outof', 'fromwith'], ['to', 'into', 'unto'], ['through', 'across', 'over', 'along'], ['by', 'because', 'basis'], ['between', 'among'], ['front', 't_before'], ['with', 'beside', 'fromwith']];

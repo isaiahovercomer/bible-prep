@@ -1,9 +1,9 @@
 // 離線快取。改版時把 VERSION 跟著 js/i18n.js 的版本號一起改，舊快取就會清掉。
-const VERSION = 'prep-1.4.1';
+const VERSION = 'prep-1.5.0';
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest',
-  'js/app.js', 'js/stage.js', 'js/scenes.js', 'js/geo.js', 'js/i18n.js', 'js/gen-hans.js', 'js/data-langs.js', 'js/data-concepts.js', 'js/speech.js', 'js/quiz.js', 'js/occ.js',
+  'js/app.js', 'js/stage.js', 'js/scenes.js', 'js/geo.js', 'js/i18n.js', 'js/gen-hans.js', 'js/data-langs.js', 'js/data-concepts.js', 'js/speech.js', 'js/quiz.js', 'js/occ.js', 'js/ref.js', 'js/cmp.js',
   'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'fonts/ILGreek-Regular.woff2', 'fonts/ILHebrew-Regular.woff2',
-  'icons/favicon.svg', 'icons/icon-192.png', 'data/lex.json', 'data/books.json'];
+  'icons/favicon.svg', 'icons/icon-192.png', 'data/lex.json', 'data/books.json', 'data/vc.json'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

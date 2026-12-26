@@ -8,6 +8,8 @@ import { setPalette, PALETTES } from './geo.js';
 import { speak, stopSpeak, canSpeak } from './speech.js';
 import { renderQuiz, leaveQuiz } from './quiz.js';
 import { renderOcc } from './occ.js';
+import { renderRef } from './ref.js';
+import { renderCmp } from './cmp.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export function h(tag, attrs = {}, ...kids) {
@@ -75,6 +77,7 @@ const ICON = {
   play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', rotate: '<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>',
   tag: '<path d="M3 12V4h8l10 10-8 8L3 12zm4.5-5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>', home: '<path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/>',
   cube: '<path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.5 3.6L12 11.5 5.5 7.9 12 4.3zM5 9.6l6 3.3v6.6l-6-3.3V9.6zm8 9.9v-6.6l6-3.3v6.6l-6 3.3z"/>',
+  ref: '<path d="M21 5c-1.1-.35-2.3-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/>',
   palette: '<path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>',
   cam: '<path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/>', full: '<path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/>',
   vol: '<path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8.3v2.1a7 7 0 0 1 0 12.4v2.1a9 9 0 0 0 0-16.6z"/>', book: '<path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2V3zm2 2v12.2c.3-.1.6-.2 1-.2h9V6a1 1 0 0 0-1-1H7zm1 14a1 1 0 0 0 0 2h9v-2H8z"/>',
@@ -138,7 +141,7 @@ export function go(hash) { if (location.hash === hash) onRoute(); else location.
 function parse() {
   const [path, qs = ''] = (location.hash.replace(/^#\/?/, '') || 'learn').split('?'); const [page, ...rest] = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs));
-  return { page: ['learn', 'map', 'table', 'quiz', 'occ', 'more'].includes(page) ? page : 'learn', arg: rest.length ? decodeURIComponent(rest.join('/')) : null, q };
+  return { page: ['learn', 'map', 'ref', 'table', 'cmp', 'quiz', 'occ', 'more'].includes(page) ? page : 'learn', arg: rest.length ? decodeURIComponent(rest.join('/')) : null, q };
 }
 let lastPage = null;
 function onRoute() {
@@ -146,9 +149,9 @@ function onRoute() {
   if (lastPage === 'quiz' && r.page !== 'quiz') leaveQuiz();
   if (r.q.l) { const ls = r.q.l.split(',').filter((c) => LANG[c]); if (ls.length) { state.langs = ls; save(); } }
   if (r.page === 'learn' && r.arg && CONCEPT[r.arg]) { state.id = r.arg; state.cat = CONCEPT[r.arg].cat; save(); }
-  const showStage = ['learn', 'map', 'quiz'].includes(r.page);
+  const showStage = ['learn', 'map', 'quiz', 'ref'].includes(r.page);
   document.body.dataset.page = r.page; $('#stageWrap').hidden = !showStage; stage.visible = showStage;
-  document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.page === (r.page === 'occ' ? 'learn' : r.page)));
+  document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.page === (r.page === 'occ' ? 'learn' : r.page === 'cmp' ? 'table' : r.page)));
   setPickHandler(null);
   if (showStage) { stage.resize(); if (r.page === 'learn') stage.load(state.id); else if (r.page === 'map') loadMap(); }
   renderPanel(); lastPage = r.page;
@@ -163,6 +166,8 @@ function renderPanel() {
   else if (pg === 'table') fill(p, renderTable(), footer());
   else if (pg === 'quiz') { fill(p, ); renderQuiz(p); p.append(footer()); }
   else if (pg === 'occ') { fill(p, ); renderOcc(p, route.arg, route.q); p.append(footer()); }
+  else if (pg === 'ref') { fill(p, footer()); renderRef(p, route.arg); }
+  else if (pg === 'cmp') { fill(p, footer()); renderCmp(p, route.arg); }
   else fill(p, renderMore(), footer());
 }
 export const footer = () => h('footer', { class: 'foot' }, `${t('app')} · v${VERSION}`);
@@ -208,9 +213,9 @@ function renderLearn() {
   if (c.note) extra.push(h('section', { class: 'note' }, h('h2', {}, t('insight')), h('p', {}, T(c.note))));
   const chains = CHAINS.filter((k) => k.items.some((x) => x.c === c.id));
   if (chains.length) extra.push(h('section', { class: 'chains' }, h('h2', {}, t('chains')), h('p', { class: 'small' }, t('chainsHint')), chains.map((k) => h('div', { class: 'chain' },
-    h('div', { class: 'chainhead' }, h('a', { href: `${IL}#${k.ref}`, target: '_blank', rel: 'noopener', title: t('openIL') }, T(k)), h('span', {}, T(k.about))),
+    h('div', { class: 'chainhead' }, h('a', { href: `#/ref/${k.ref}`, title: t('ref.title') }, T(k)), h('span', {}, T(k.about))),
     h('div', { class: 'chainitems' }, k.items.map((x) => h('a', { class: 'chainitem' + (x.c === c.id ? ' on' : ''), href: `#/learn/${x.c}` }, h('b', { lang: 'grc' }, x.g), h('span', {}, T(x)), h('small', {}, T(x.role)))))))));
-  if (c.see?.length) extra.push(h('section', { class: 'see' }, h('h2', {}, t('seeAlso')), h('div', { class: 'seelist' }, c.see.filter((id) => CONCEPT[id]).map((id) => h('a', { href: `#/learn/${id}` }, thumbImg(id, 'thumb sm'), h('span', {}, T(CONCEPT[id])))))));
+  if (c.see?.length) extra.push(h('section', { class: 'see' }, h('h2', {}, t('seeAlso')), h('p', {}, h('a', { class: 'btn', href: `#/cmp/${[c.id, ...c.see.filter((id) => CONCEPT[id])].slice(0, 4).join(',')}` }, t('cmp.fromLearn'))), h('div', { class: 'seelist' }, c.see.filter((id) => CONCEPT[id]).map((id) => h('a', { href: `#/learn/${id}` }, thumbImg(id, 'thumb sm'), h('span', {}, T(CONCEPT[id])))))));
   return h('div', { class: 'learn' }, cats, conceptStrip(), head, cards, extra);
 }
 function showLangNote(code) { const l = LANG[code]; sheet(h('div', {}, h('h2', {}, langName(l), ' ', h('small', {}, l.native)), h('p', {}, T(LANG_NOTES[code])))); }
@@ -246,7 +251,7 @@ function renderTable() {
     return h('div', { class: 'tablewrap' }, table);
   }
   body.append(buildBody());
-  wrap.append(h('h1', {}, t('table.title')), h('p', { class: 'lead' }, t('table.hint')), search, cats, body);
+  wrap.append(h('div', { class: 'seg' }, h('a', { class: 'on', href: '#/table' }, t('cmp.tabLang')), h('a', { href: `#/cmp/${(state.cmp || ['in', 'into']).join(',')}` }, t('cmp.tabCmp'))), h('h1', {}, t('table.title')), h('p', { class: 'lead' }, t('table.hint')), search, cats, body);
   return wrap;
 }
 
@@ -275,7 +280,7 @@ export function sheet(content, { onClose } = {}) {
   fill(s, h('div', { class: 'sheet-bg', onclick: close }), h('div', { class: 'sheet-box', role: 'dialog', 'aria-modal': 'true' }, h('button', { class: 'x', 'aria-label': t('close'), onclick: close }, '×'), content));
   s.hidden = false; return close;
 }
-const PRESETS = { bible: ['zh', 'en', 'grc', 'hbo', 'arc'], asia: ['zh', 'ja', 'ko', 'vi', 'th'], europe: ['en', 'es', 'fr', 'pt', 'de', 'it', 'ru'], all: LANGS.map((l) => l.code) };
+const PRESETS = { bible: ['zh', 'en', 'grc', 'hbo', 'arc'], asia: ['zh', 'ja', 'ko', 'vi', 'th', 'lo', 'km'], europe: ['en', 'es', 'fr', 'pt', 'de', 'it', 'ru'], all: LANGS.map((l) => l.code) };
 function openLangSheet() {
   let sel = [...state.langs];
   const box = h('div', { class: 'langsheet' });
