@@ -2,7 +2,7 @@
 import { Stage } from './stage.js';
 import { OVERVIEW_IDS } from './scenes.js';
 import { LANGS, LANG_GROUPS, LANG_NOTES, WORDS } from './data-langs.js';
-import { CATS, CONCEPTS, NOTES, CASES } from './data-concepts.js';
+import { CATS, CONCEPTS, NOTES, CASES, CHAINS } from './data-concepts.js';
 import { t, T, gram, hans, num, setUI, getUI, isEn, VERSION, WHATS_NEW, IL, PORTAL } from './i18n.js';
 import { speak, stopSpeak } from './speech.js';
 import { renderQuiz, leaveQuiz } from './quiz.js';
@@ -194,6 +194,10 @@ function renderLearn() {
   const cards = h('div', { class: 'cards n' + Math.min(state.langs.length, 4) }, state.langs.map((code) => wordCard(code, c.id)));
   const extra = [];
   if (c.note) extra.push(h('section', { class: 'note' }, h('h2', {}, t('insight')), h('p', {}, T(c.note))));
+  const chains = CHAINS.filter((k) => k.items.some((x) => x.c === c.id));
+  if (chains.length) extra.push(h('section', { class: 'chains' }, h('h2', {}, t('chains')), h('p', { class: 'small' }, t('chainsHint')), chains.map((k) => h('div', { class: 'chain' },
+    h('div', { class: 'chainhead' }, h('a', { href: `${IL}#${k.ref}`, target: '_blank', rel: 'noopener', title: t('openIL') }, T(k)), h('span', {}, T(k.about))),
+    h('div', { class: 'chainitems' }, k.items.map((x) => h('a', { class: 'chainitem' + (x.c === c.id ? ' on' : ''), href: `#/learn/${x.c}` }, h('b', { lang: 'grc' }, x.g), h('span', {}, T(x)), h('small', {}, T(x.role)))))))));
   if (c.see?.length) extra.push(h('section', { class: 'see' }, h('h2', {}, t('seeAlso')), h('div', { class: 'seelist' }, c.see.filter((id) => CONCEPT[id]).map((id) => h('a', { href: `#/learn/${id}` }, thumbImg(id, 'thumb sm'), h('span', {}, T(CONCEPT[id])))))));
   return h('div', { class: 'learn' }, cats, conceptStrip(), head, cards, extra);
 }

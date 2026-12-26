@@ -1,7 +1,7 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
@@ -19,6 +19,7 @@ export const STR = {
   // 3D 場景裏的標籤
   'l.tr': ['主體', 'figure'], 'l.lm': ['參照物', 'reference'], 'l.speaker': ['說話者', 'speaker'], 'l.listener': ['聽者', 'listener'], 'l.observer': ['觀察者', 'observer'],
   'l.event': ['事件', 'event'], 'l.time': ['時間 →', 'time →'], 'l.now': ['現在', 'now'], 'l.limit': ['期限', 'time limit'], 'l.facing': ['正面朝這邊', 'facing this way'], 'l.means': ['憑藉', 'the means'], 'l.pattern': ['樣式', 'pattern'],
+  'chains': ['恢復本裏連用的介系詞', 'Prepositions used together'], 'chainsHint': ['同一節裏接連用了幾個介系詞，各有所指。點任何一個，就看它的動畫。', 'Several prepositions stand side by side in one verse, each with its own sense. Tap one to see its animation.'], 'openIL': ['在原文聖經打開這一節', 'Open this verse in the interlinear Bible'],
   'l.source': ['源頭', 'source'], 'l.goal': ['歸宿', 'goal'], 'l.cause': ['原因', 'cause'], 'l.base': ['根基', 'foundation'], 'l.standard': ['標準', 'standard'], 'l.excluded': ['除外', 'left out'],
   // 舞台按鈕
   'c.play': ['播放', 'Play'], 'c.pause': ['暫停', 'Pause'], 'c.speed': ['速度', 'Speed'], 'c.rotate': ['自動旋轉', 'Auto-rotate'], 'c.tags': ['顯示標示', 'Show labels'],
@@ -114,6 +115,10 @@ export const STR = {
 };
 
 export const WHATS_NEW = [
+  { v: '1.2.0', date: '2026-12-27', items: [
+    ['新增「恢復本裏連用的介系詞」：羅十一36（本於、藉著、歸於）、弗四6（超越、貫徹、在…之內）、彼前一2（照著、藉著、以致）、受浸的三個介系詞等九組，列在相關概念底下，點任何一個就看它的動畫。', 'New: “Prepositions used together” — nine sets such as Rom. 11:36 (out from, through, to), Eph. 4:6 (over, through, in), 1 Pet. 1:2 (according to, in, unto) and the three prepositions of baptism, shown under the related concepts; tap any one to see its animation.'],
+    ['概念說明依恢復本註解補齊：παρά「從…同…」（約一14註6）、πρός「向著」、εἰς「進入／以致／歸於」、ἐκ「出於」、ἐν 指範圍、ἐπί「靠著…的名」等，並加上對應的代表經節。', 'Concept notes now follow the Recovery Version footnotes — παρά “from with” (John 1:14, note 6), πρός “toward”, εἰς “into / unto”, ἐκ “out of”, ἐν as the sphere, ἐπί “upon the name” — with matching key verses.'],
+  ] },
   { v: '1.1.0', date: '2026-12-26', items: [
     ['新增 8 個概念，補齊恢復本常見的介系詞用法：從…身旁而來（παρά，「從…同」）、本於、歸於、因為、基於、超過、逐一（挨家挨戶）、除了…以外；每一個都有 3D 動畫和 26 種語言的說法。', 'Eight new concepts for prepositional senses prominent in the Recovery Version — from beside (παρά, “from with”), out of (source), unto, because of, on the basis of, more than, each (house to house) and except — each with a 3D animation and words in 26 languages.'],
     ['聖經出處頁：會接不同格的希臘文介系詞，點選「所有格／間接受格／直接受格」，就分別列出那一種格在恢復本的譯法。', 'Occurrence pages: for Greek prepositions that take more than one case, choosing genitive / dative / accusative now shows the Recovery Version renderings for that case alone.'],
