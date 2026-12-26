@@ -1,0 +1,18 @@
+{
+  "name": "主恢復聖經介係詞互動學習",
+  "short_name": "介係詞 3D",
+  "description": "用 3D 動畫看懂各種語言的介係詞，含希臘文、希伯來文、亞蘭文的聖經出處。",
+  "lang": "zh-Hant",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1533",
+  "theme_color": "#0b1533",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

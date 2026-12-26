@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>主恢復聖經介係詞互動學習</title>
+<meta name="description" content="用 3D 動畫看懂各種語言的介係詞：中文、20 種世界主要語言、希臘文、希伯來文、亞蘭文、拉丁文、世界語並排對照，可發音、可測驗，並列出聖經出處。">
+<meta name="theme-color" content="#0b1533">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="介係詞 3D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="主恢復聖經介係詞互動學習">
+<meta property="og:title" content="主恢復聖經介係詞互動學習">
+<meta property="og:description" content="用 3D 動畫看懂 26 種語言的介係詞，含希臘文、希伯來文、亞蘭文的聖經出處。">
+<meta property="og:url" content="https://bible-prep.pages.dev/">
+<meta property="og:image" content="https://bible-prep.pages.dev/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bible-prep.pages.dev/icons/og-image.png">
+<link rel="preload" href="vendor/three.module.min.js" as="script" crossorigin>
+<link rel="modulepreload" href="js/app.js">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-page="learn">
+<header class="top">
+  <a class="brand" href="#/learn" aria-label="首頁"><img src="icons/favicon.svg" alt="" width="28" height="28"><span id="brandText">主恢復聖經介係詞互動學習</span></a>
+  <button id="btnLangs" class="pill" type="button">語言</button>
+  <select id="uiSel" class="pill" aria-label="介面語言 / Interface language">
+    <option value="zh-Hant">繁</option><option value="zh-Hans">简</option><option value="en">EN</option>
+  </select>
+</header>
+<nav class="tabs" aria-label="主選單">
+  <a href="#/learn" data-page="learn">學習</a>
+  <a href="#/map" data-page="map">全圖</a>
+  <a href="#/table" data-page="table">對照</a>
+  <a href="#/quiz" data-page="quiz">測驗</a>
+  <a href="#/more" data-page="more">更多</a>
+</nav>
+<main>
+  <section id="stageWrap" aria-label="3D">
+    <div id="stage"></div>
+    <div id="dragHint" class="hint"></div>
+    <div id="stageCtl" class="ctl"></div>
+  </section>
+  <section id="panel" tabindex="-1"></section>
+</main>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2em;color:#fff">這個網頁需要開啟 JavaScript。This page needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

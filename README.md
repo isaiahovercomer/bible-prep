@@ -1,0 +1,37 @@
+# 主恢復聖經介係詞互動學習
+
+用 3D 動畫把各種語言的介係詞（以及時間、關係、指示詞、來去）畫出來：金球是「主體」，米色方塊是「參照物」。
+中文為主，並排對照 20 種世界主要語言、希臘文、希伯來文、亞蘭文、拉丁文與世界語；每個字可發音，可測驗，
+希臘文／希伯來文／亞蘭文的字並附聖經出處與恢復本常見譯法。
+
+網址：https://bible-prep.pages.dev/ （Cloudflare Pages，連動這個 repo 的 main 分支；純靜態，不需要建置）。
+
+## 檔案
+
+| 位置 | 內容 |
+| --- | --- |
+| `index.html`、`css/app.css` | 頁面外框與樣式 |
+| `js/data-concepts.js` | 52 個「概念」：名稱、判別條件、跨語言觀察、容易混淆的概念、希臘文字首例字、代表經節 |
+| `js/data-langs.js` | 26 種語言的詞彙表（每格：`詞|拼音|文法|聖經出處鍵`） |
+| `js/scenes.js` | 每個概念的 3D 場景，以及「方位全圖」 |
+| `js/stage.js`、`js/geo.js` | 3D 引擎：鏡頭、鍵盤、標籤、縮圖 |
+| `js/app.js`、`js/quiz.js`、`js/occ.js`、`js/speech.js` | 各頁面、測驗、聖經出處、發音與語音辨識 |
+| `js/i18n.js` | 介面文字（繁體／英文）、版本號、新功能介紹 |
+| `js/gen-hans.js` | 簡體中文對照表（自動產生） |
+| `data/lex.json`、`data/occ/*.json`、`data/books.json` | 聖經出處統計（自動產生） |
+| `sw.js`、`manifest.webmanifest`、`icons/` | 離線快取、加到主畫面、圖示與連結預覽圖 |
+
+## 怎麼改
+
+- **加一種語言**：在 `js/data-langs.js` 的 `LANGS` 加一筆，再在 `WORDS` 加一張 52 格的表。
+- **加一個概念**：在 `js/data-concepts.js` 的 `CONCEPTS` 加一筆、`js/scenes.js` 的 `SCENES` 加同名的場景，並在每種語言的表補上那一格。
+- **改了中文字**：重新產生簡體對照表 `OPENCC=<opencc-js 的路徑> node tools/build-hans.mjs`。
+- **改了希臘文／希伯來文／亞蘭文的出處鍵**：`node tools/build-occ.mjs <interlinear-bible>/data` 重新統計。
+- **改版**：`js/i18n.js` 的 `VERSION` 與 `sw.js` 的 `VERSION` 一起改，並在 `WHATS_NEW`（只放新增的功能）與 `CHANGELOG.md`（工作日誌）各記一筆。
+- **連結預覽圖**：用瀏覽器開 `tools/og.html`（1200×630）截圖，存成 `icons/og-image.png`。
+
+## 資料來源與授權
+
+- 原文經文、Strong 編號：STEPBible TAGNT／TAHOT（CC BY 4.0），經由「原文對照聖經」資料庫。
+- 中、英文經文：聖經恢復本，© Living Stream Ministry／台灣福音書房。本站不存經文，點經節時纔向「原文對照聖經」讀取。
+- three.js（MIT）；希臘文、希伯來文字型是 Gentium Plus／Ezra SIL 的子集（SIL OFL 1.1，見 `fonts/LICENSE`）。

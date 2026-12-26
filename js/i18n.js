@@ -1,0 +1,140 @@
+// 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
+import { HANS } from './gen-hans.js';
+
+export const VERSION = '1.0.0';
+export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經文與逐字對照由這裏即時讀取）
+// 測試用：網址加 ?il=<路徑>/ 可改從別處讀資料庫
+export const IL_DATA = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('il')) || IL;
+export const PORTAL = 'https://isaiahovercomer.github.io/';
+
+export const STR = {
+  app: ['主恢復聖經介係詞互動學習', 'Bible Prepositions in 3D'],
+  appShort: ['介係詞 3D', 'Prepositions 3D'],
+  tagline: ['用 3D 動畫看懂各種語言的介係詞', 'See the prepositions of many languages in animated 3D'],
+  'tab.learn': ['學習', 'Learn'], 'tab.map': ['全圖', 'Map'], 'tab.table': ['對照', 'Compare'], 'tab.quiz': ['測驗', 'Quiz'], 'tab.more': ['更多', 'More'],
+  langs: ['語言', 'Languages'],
+  pickLangs: ['選擇要學習、比對的語言（可複選）', 'Choose the languages to learn and compare'],
+  pickHint: ['選兩種以上，就會並排在一起對照。之後隨時可以按右上角的「語言」更改。', 'Pick two or more to see them side by side. You can change this any time with the Languages button.'],
+  done: ['完成', 'Done'], all: ['全選', 'All'], clear: ['清除', 'Clear'], close: ['關閉', 'Close'],
+  'preset.bible': ['中英＋聖經原文', 'zh / en + biblical'], 'preset.asia': ['東亞', 'East Asia'], 'preset.europe': ['歐洲', 'Europe'], 'preset.all': ['全部', 'All'],
+  needOne: ['至少要選一種語言', 'Select at least one language'],
+  // 3D 場景裏的標籤
+  'l.tr': ['主體', 'figure'], 'l.lm': ['參照物', 'reference'], 'l.speaker': ['說話者', 'speaker'], 'l.listener': ['聽者', 'listener'], 'l.observer': ['觀察者', 'observer'],
+  'l.event': ['事件', 'event'], 'l.time': ['時間 →', 'time →'], 'l.now': ['現在', 'now'], 'l.limit': ['期限', 'time limit'], 'l.facing': ['正面朝這邊', 'facing this way'], 'l.means': ['憑藉', 'the means'], 'l.pattern': ['樣式', 'pattern'],
+  // 舞台按鈕
+  'c.play': ['播放', 'Play'], 'c.pause': ['暫停', 'Pause'], 'c.speed': ['速度', 'Speed'], 'c.rotate': ['自動旋轉', 'Auto-rotate'], 'c.tags': ['顯示標示', 'Show labels'],
+  'c.reset': ['重設視角', 'Reset view'], 'c.view': ['切換視角（正面／側面／俯視）', 'Switch view (front / side / top)'], 'c.shot': ['存成圖片', 'Save as image'], 'c.full': ['全螢幕', 'Fullscreen'],
+  'v.iso': ['斜視', 'Angled'], 'v.front': ['正面', 'Front'], 'v.side': ['側面', 'Side'], 'v.top': ['俯視', 'Top'],
+  dragHint: ['拖曳旋轉・滾輪或雙指縮放・方向鍵也可以', 'Drag to rotate · wheel or pinch to zoom · arrow keys too'],
+  speak: ['發音', 'Pronounce'],
+  sameAs: ['與「{0}」同一個字', 'same word as “{0}”'],
+  notAttested: ['聖經裏沒有對應的介系詞', 'no matching preposition in the biblical text'],
+  noSeparate: ['沒有獨立的說法', 'no separate word'],
+  bibleRefs: ['聖經出處', 'In the Bible'],
+  times: ['{0} 次', '{0}×'],
+  insight: ['跨語言觀察', 'Across languages'],
+  seeAlso: ['容易混淆，點一下對照', 'Easily confused — tap to compare'],
+  prev: ['上一個', 'Previous'], next: ['下一個', 'Next'],
+  langNote: ['這個語言的特色', 'How this language works'],
+  'map.title': ['方位全圖', 'The whole map'],
+  'map.desc': ['同一個方塊，四周同時擺出各種位置（金球）和路徑（箭頭）。可以旋轉、縮放；點任何一個字，就進入它的動畫。', 'One cube with every position (balls) and path (arrows) around it. Rotate and zoom; tap any word to open its animation.'],
+  'map.lang': ['標籤語言', 'Label language'],
+  'table.title': ['並排對照表', 'Side-by-side table'],
+  'table.hint': ['點字聽發音；點最左欄看動畫。', 'Tap a word to hear it; tap the first column for its animation.'],
+  concept: ['概念', 'Concept'],
+  search: ['搜尋任何語言的字…', 'Search a word in any language…'],
+  noResult: ['找不到符合的字', 'No match'],
+  // 測驗
+  'quiz.title': ['測驗', 'Quiz'], 'quiz.mode': ['題型', 'Mode'],
+  'q.anim': ['看動畫選字', 'Animation → word'], 'q.animD': ['看 3D 動畫，選出正確的介係詞。', 'Watch the animation and choose the right word.'],
+  'q.word': ['看字選動畫', 'Word → animation'], 'q.wordD': ['看一個字，從四個動畫裏選出它。', 'Read a word and pick its animation out of four.'],
+  'q.cross': ['跨語言互考', 'Across languages'], 'q.crossD': ['看甲語言的字，選出乙語言裏同一個意思的字。', 'See a word in one language and choose its equivalent in another.'],
+  'q.listen': ['聽音選意思', 'Listen → meaning'], 'q.listenD': ['聽發音，選出它的意思。', 'Hear a word and choose what it means.'],
+  'q.speak': ['看動畫說出來', 'Animation → say it'], 'q.speakD': ['看動畫，對著麥克風說出那個字。', 'Watch the animation and say the word into the microphone.'],
+  'q.point': ['在全圖上指出來', 'Point on the map'], 'q.pointD': ['看一個字，在 3D 全圖上點出它的位置。', 'Read a word and tap its place on the 3D map.'],
+  'quiz.ask': ['出題語言', 'Question language'], 'quiz.ans': ['作答語言', 'Answer language'], 'quiz.cats': ['範圍', 'Scope'], 'quiz.count': ['題數', 'Questions'],
+  'quiz.weak': ['常錯的題目優先出', 'Favor the ones I often miss'], 'quiz.auto': ['答完自動發音', 'Pronounce after each answer'],
+  'quiz.start': ['開始測驗', 'Start'], 'quiz.next': ['下一題', 'Next'], 'quiz.finish': ['看結果', 'See result'], 'quiz.again': ['再測一次', 'Try again'], 'quiz.back': ['改設定', 'Settings'], 'quiz.quit': ['結束', 'Quit'],
+  'quiz.correct': ['答對了！', 'Correct!'], 'quiz.wrong': ['再想想——正確答案是：', 'Not quite — the answer is:'],
+  'quiz.score': ['答對 {0}／{1} 題', '{0} of {1} correct'], 'quiz.review': ['需要加強的（點一下去複習）', 'To review (tap to study)'], 'quiz.perfect': ['全部答對！', 'All correct!'],
+  'quiz.which': ['這個動畫是哪一個字？', 'Which word matches this animation?'],
+  'quiz.whichAnim': ['哪一個動畫是這個字？', 'Which animation matches this word?'],
+  'quiz.whichCross': ['這個字在{0}怎麼說？', 'How do you say this in {0}?'],
+  'quiz.whichListen': ['聽到的字是甚麼意思？', 'What does the word you hear mean?'],
+  'quiz.replay': ['再聽一次', 'Play again'],
+  'quiz.sayIt': ['用{0}說出這個動畫的字', 'Say the word for this animation in {0}'],
+  'quiz.mic': ['按一下開始說', 'Tap and speak'], 'quiz.listening': ['聆聽中…', 'Listening…'], 'quiz.heard': ['聽到：', 'Heard: '],
+  'quiz.noMic': ['這個瀏覽器不支援語音辨識（或這個語言不能辨識），請看答案自己核對。', 'Speech recognition is not available here (or not for this language) — reveal the answer and check yourself.'],
+  'quiz.micErr': ['沒有聽到聲音，請再試一次，或看答案自己核對。', 'Nothing was heard. Try again, or reveal the answer and check yourself.'],
+  'quiz.right': ['我說對了', 'I got it'], 'quiz.miss': ['我說錯了', 'I missed it'], 'quiz.show': ['看答案', 'Show answer'],
+  'quiz.pointIt': ['在上面的全圖點出這個字的位置', 'Tap the place of this word on the map above'],
+  'quiz.need2': ['這個題型要先選兩種以上的語言。', 'This mode needs two or more languages selected.'],
+  'quiz.few': ['可以出題的字不夠，請放寬範圍或換語言。', 'Not enough words for a quiz — widen the scope or change the language.'],
+  'quiz.qn': ['第 {0}／{1} 題', 'Question {0} of {1}'],
+  // 聖經出處
+  'occ.count': ['共 {0} 次，分佈在 {1} 節經文', '{0} occurrences in {1} verses'],
+  'occ.ot': ['舊約', 'OT'], 'occ.nt': ['新約', 'NT'],
+  'occ.cases': ['依所接名詞的格', 'By the case of its object'],
+  'occ.caseNote': ['格是由後面的名詞自動判斷的，少數判斷不出來的不列入。', 'Case is detected automatically from the following noun; a few undetermined ones are left out.'],
+  'occ.all': ['全部', 'All'], 'occ.g': ['所有格', 'genitive'], 'occ.d': ['間接受格', 'dative'], 'occ.a': ['直接受格', 'accusative'],
+  'occ.rcv': ['恢復本常見的譯法', 'Common renderings in the Recovery Version'],
+  'occ.rcvNote': ['依「原文對照聖經」的逐字對照統計。', 'Counted from the word alignment of the Interlinear Bible.'],
+  'occ.rcvNoteOT': ['舊約的逐字對照是自動產生的，數字僅供參考。', 'The Old Testament alignment is automatic; figures are indicative only.'],
+  'occ.key': ['代表經節', 'Key verses'],
+  'occ.rcvIs': ['恢復本：', 'RcV: '],
+  'occ.prefix': ['作字首的複合詞', 'As a prefix in compound words'],
+  'occ.usage': ['在本站圖解裏的意思', 'Meanings illustrated on this site'],
+  'occ.books': ['各卷書的出處', 'By book'],
+  'occ.open': ['在原文聖經開啟', 'Open in the Interlinear Bible'],
+  'occ.loading': ['載入中…', 'Loading…'],
+  'occ.fail': ['暫時連不上原文聖經資料庫，請稍後再試。', 'The interlinear database cannot be reached right now. Please try again later.'],
+  'occ.tap': ['點一節看經文（原文與恢復本對照）。', 'Tap a reference to read the verse (original and Recovery Version).'],
+  'occ.back': ['回到動畫', 'Back to the animation'],
+  'occ.none': ['找不到這個字的資料。', 'No data for this word.'],
+  // 更多
+  'more.ui': ['介面語言', 'Interface language'],
+  'more.howto': ['操作方法', 'How to use'],
+  'more.h1': ['滑鼠：左鍵拖曳旋轉，滾輪縮放，右鍵拖曳平移。', 'Mouse: drag to rotate, wheel to zoom, right-drag to pan.'],
+  'more.h2': ['觸控：單指旋轉，雙指縮放與平移。', 'Touch: one finger rotates; two fingers zoom and pan.'],
+  'more.h3': ['鍵盤（先點一下 3D 畫面）：方向鍵旋轉，＋／－ 縮放，W A S D 平移，Q E 升降，空白鍵暫停，R 重設，[ ] 換上一個／下一個。', 'Keyboard (click the 3D view first): arrows rotate, + / − zoom, W A S D pan, Q E raise / lower, Space pauses, R resets, [ ] previous / next.'],
+  'more.h4': ['看影子：影子落在哪裏、離球多遠，就看得出「接觸」還是「不接觸」。', 'Watch the shadow: where it falls and how far it is from the ball shows contact or no contact.'],
+  'more.h5': ['金球是「主體」（要說明位置的東西），米色方塊是「參照物」（介係詞後面的名詞）。', 'The gold ball is the figure (what is being located); the cream cube is the reference (the noun after the preposition).'],
+  'more.new': ['新功能', 'What’s new'],
+  'more.cases': ['格位縮寫', 'Case abbreviations'],
+  'more.sources': ['資料來源', 'Sources'],
+  'more.src1': ['原文經文與 Strong 編號：STEPBible 的 TAGNT／TAHOT（CC BY 4.0），取自「原文對照聖經」資料庫。', 'Original texts and Strong’s numbers: STEPBible TAGNT / TAHOT (CC BY 4.0), via the Interlinear Bible database.'],
+  'more.src2': ['中、英文經文：聖經恢復本，© Living Stream Ministry／台灣福音書房；點經節時由「原文對照聖經」即時讀取，本站不另存經文。', 'Chinese and English verses: the Recovery Version, © Living Stream Ministry / Taiwan Gospel Book Room; read live from the Interlinear Bible when you tap a reference — not stored on this site.'],
+  'more.src3': ['3D 繪圖：three.js（MIT 授權）。', '3D rendering: three.js (MIT licence).'],
+  'more.src4': ['各語言的詞彙若有錯漏，歡迎回報修正。', 'Corrections to any language are welcome.'],
+  'more.voice': ['發音使用裝置內建的語音。古典語言用最接近的現代語音代替：希臘文→現代希臘語，希伯來文、亞蘭文→現代希伯來語，拉丁文、世界語→義大利語。', 'Pronunciation uses the voices built into your device. Ancient languages borrow the closest modern voice: Greek → Modern Greek; Hebrew and Aramaic → Modern Hebrew; Latin and Esperanto → Italian.'],
+  'more.links': ['相關網站', 'Related sites'], 'more.il': ['原文對照聖經', 'Interlinear Bible'], 'more.portal': ['網頁總覽', 'All sites'],
+  'more.share': ['分享這一頁', 'Share this page'], copied: ['已複製連結', 'Link copied'],
+  noVoice: ['這台裝置沒有「{0}」的語音；可到系統的「文字轉語音」設定安裝。', 'This device has no voice for {0}. You can install one in the system text-to-speech settings.'],
+  version: ['版本', 'Version'],
+  offline: ['可離線使用', 'Works offline'],
+};
+
+export const WHATS_NEW = [
+  { v: '1.0.0', date: '2026-12-26', items: [
+    ['52 個空間關係的 3D 循環動畫：位置、路徑、時間、關係、指示與來去，都可以自由旋轉、縮放，也能用鍵盤操作。', '52 looping 3D animations — location, motion, time, relations and deixis — that you can rotate, zoom and drive from the keyboard.'],
+    ['26 種語言並排對照：中文為主，加上 20 種世界主要語言、希臘文、希伯來文、亞蘭文、拉丁文和世界語；每個字都能點選發音。', '26 languages side by side: Chinese, 20 major world languages, Greek, Hebrew, Aramaic, Latin and Esperanto — every word can be pronounced.'],
+    ['方位全圖：一個方塊四周同時擺出 19 種位置與路徑，標籤可換成任何一種語言。', 'The whole map: 19 positions and paths around one cube, labelled in any language you choose.'],
+    ['六種測驗：看動畫選字、看字選動畫、跨語言互考、聽音選意思、對麥克風說出來、在 3D 全圖上指出來。', 'Six quiz modes: animation → word, word → animation, across languages, listening, speaking into the microphone, and pointing on the 3D map.'],
+    ['聖經出處：希臘文、希伯來文、亞蘭文每個介系詞出現在哪些經節、接甚麼格、恢復本常怎麼譯，並可直接對照原文與恢復本。', 'In the Bible: where every Greek, Hebrew and Aramaic preposition occurs, with which case, how the Recovery Version usually renders it, and the verse itself in both texts.'],
+    ['繁體中文、簡體中文、英文三種介面；可加到主畫面離線使用。', 'Traditional Chinese, Simplified Chinese and English interfaces; installable and usable offline.'],
+  ] },
+];
+
+let ui = 'zh-Hant';
+export const getUI = () => ui;
+export const setUI = (v) => { ui = v; document.documentElement.lang = v; };
+export const isEn = () => ui === 'en';
+export const hans = (s) => (ui === 'zh-Hans' ? (HANS[s] ?? s) : s);
+const fill = (s, a) => s.replace(/\{(\d)\}/g, (_, i) => a[+i] ?? '');
+/** 介面字串 */
+export function t(key, ...a) { const e = STR[key]; if (!e) return key; return fill(ui === 'en' ? e[1] : hans(e[0]), a); }
+/** {zh,en} 物件或 [zh,en] 陣列 */
+export function T(o) { if (!o) return ''; if (Array.isArray(o)) return ui === 'en' ? o[1] : hans(o[0]); return ui === 'en' ? o.en : hans(o.zh); }
+/** 文法欄：⟦中文¦English⟧ 片段依介面語言取用 */
+export function gram(s) { return (s || '').replace(/⟦([^¦⟧]*)¦([^⟧]*)⟧/g, (_, zh, en) => (ui === 'en' ? en : hans(zh))); }
+export const num = (n) => Number(n).toLocaleString('en-US');

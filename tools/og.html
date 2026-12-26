@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>og</title>
+<!-- 連結預覽圖（1200×630）。用瀏覽器開這一頁後截圖存成 icons/og-image.png。 -->
+<link rel="stylesheet" href="../css/app.css">
+<style>
+html,body{width:1200px;height:630px;overflow:hidden}body{display:block;background:radial-gradient(90% 120% at 72% 40%,#24397f 0,#101d47 45%,#0a1230 100%)}
+#st{position:absolute;left:0;top:0;width:1200px;height:630px}
+.txt{position:absolute;left:64px;top:74px;width:470px}
+.txt h1{font-size:62px;line-height:1.16;color:#f2c458;margin:0 0 22px;letter-spacing:.02em}
+.txt p{font-size:27px;line-height:1.5;color:#f6ecd0;margin:0 0 26px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}.tags span{border:1.5px solid #b98f35;border-radius:99px;padding:3px 18px;font-size:23px;color:#fff;background:rgba(8,15,40,.5)}
+.tags span:lang(he){font-family:"IL Hebrew",serif;font-size:28px}.tags span:lang(el){font-family:"IL Greek",serif;font-size:26px}
+.slabel.word{font-size:21px;padding:1px 13px}.slabel:lang(el){font-family:"IL Greek",serif}
+.logo{position:absolute;left:64px;bottom:50px;display:flex;align-items:center;gap:14px;color:#a9b4d8;font-size:22px}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<div id="st"></div>
+<div class="txt"><h1>主恢復聖經<br>介係詞<br>互動學習</h1><p>用 3D 動畫看懂 26 種語言的介係詞</p>
+<div class="tags"><span>在…裏面</span><span>in</span><span lang="el">ἐν</span><span lang="he">בְּ</span><span>〜の中に</span><span>dentro de</span></div></div>
+<div class="logo"><img src="../icons/favicon.svg" width="54" height="54" alt="">可旋轉・可發音・可測驗・附聖經出處</div>
+<script type="module">
+import { Stage } from '../js/stage.js'; import { OVERVIEW_IDS } from '../js/scenes.js'; import { WORDS } from '../js/data-langs.js';
+const st = new Stage(document.getElementById('st'), { labelText: (k) => k, wordFor: (id) => (WORDS.grc[id] || '').split('|')[0].split(' / ')[0] });
+st.loadOverview(OVERVIEW_IDS.filter((id) => !['near', 'past', 'off', 'onto'].includes(id))); st.frozen = true;
+st.kit.frame = { target: [0, 2.05, 0], dist: 20.5, wide: 1 }; st._applyFrame(st.kit, false); st.camera.setViewOffset(1200, 630, -255, 0, 1200, 630); st.render();
+document.querySelectorAll('.slabel').forEach((d) => d.setAttribute('lang', 'el')); st.kit.labelEls.forEach((d) => { d._w = d._h = null; }); st.render(); window.done = true;
+</script>
