@@ -1,10 +1,8 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.0.0';
-export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經文與逐字對照由這裏即時讀取）
-// 測試用：網址加 ?il=<路徑>/ 可改從別處讀資料庫
-export const IL_DATA = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('il')) || IL;
+export const VERSION = '1.0.1';
+export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
 export const STR = {
@@ -85,10 +83,10 @@ export const STR = {
   'occ.prefix': ['作字首的複合詞', 'As a prefix in compound words'],
   'occ.usage': ['在本站圖解裏的意思', 'Meanings illustrated on this site'],
   'occ.books': ['各卷書的出處', 'By book'],
-  'occ.open': ['在原文聖經開啟', 'Open in the Interlinear Bible'],
+  'occ.open': ['在原文聖經開啟（可對照恢復本）', 'Open in the Interlinear Bible (with the Recovery Version)'],
   'occ.loading': ['載入中…', 'Loading…'],
-  'occ.fail': ['暫時連不上原文聖經資料庫，請稍後再試。', 'The interlinear database cannot be reached right now. Please try again later.'],
-  'occ.tap': ['點一節看經文（原文與恢復本對照）。', 'Tap a reference to read the verse (original and Recovery Version).'],
+  'occ.fail': ['這一節暫時讀不到，請稍後再試。', 'This verse could not be loaded. Please try again later.'],
+  'occ.tap': ['點一節看逐字的原文，這個字會標出來。', 'Tap a reference to read the verse word by word in the original, with this word marked.'],
   'occ.back': ['回到動畫', 'Back to the animation'],
   'occ.none': ['找不到這個字的資料。', 'No data for this word.'],
   // 更多
@@ -102,8 +100,8 @@ export const STR = {
   'more.new': ['新功能', 'What’s new'],
   'more.cases': ['格位縮寫', 'Case abbreviations'],
   'more.sources': ['資料來源', 'Sources'],
-  'more.src1': ['原文經文與 Strong 編號：STEPBible 的 TAGNT／TAHOT（CC BY 4.0），取自「原文對照聖經」資料庫。', 'Original texts and Strong’s numbers: STEPBible TAGNT / TAHOT (CC BY 4.0), via the Interlinear Bible database.'],
-  'more.src2': ['中、英文經文：聖經恢復本，© Living Stream Ministry／台灣福音書房；點經節時由「原文對照聖經」即時讀取，本站不另存經文。', 'Chinese and English verses: the Recovery Version, © Living Stream Ministry / Taiwan Gospel Book Room; read live from the Interlinear Bible when you tap a reference — not stored on this site.'],
+  'more.src1': ['原文經文、英文逐字簡釋與 Strong 編號：STEPBible 的 TAGNT／TAHOT（Tyndale House, Cambridge；CC BY 4.0），取自「原文對照聖經」資料庫。', 'Original texts, word glosses and Strong’s numbers: STEPBible TAGNT / TAHOT (Tyndale House, Cambridge; CC BY 4.0), via the Interlinear Bible database.'],
+  'more.src2': ['恢復本經文不存放在本站；要對照恢復本，請在經節視窗按「在原文聖經開啟」。恢復本常見譯法的次數，是由原文對照聖經的逐字對照統計而來。', 'Recovery Version text is not stored on this site; to read it, use “Open in the Interlinear Bible” in the verse window. The rendering counts are statistics drawn from that site’s word alignment.'],
   'more.src3': ['3D 繪圖：three.js（MIT 授權）。', '3D rendering: three.js (MIT licence).'],
   'more.src4': ['各語言的詞彙若有錯漏，歡迎回報修正。', 'Corrections to any language are welcome.'],
   'more.voice': ['發音使用裝置內建的語音。古典語言用最接近的現代語音代替：希臘文→現代希臘語，希伯來文、亞蘭文→現代希伯來語，拉丁文、世界語→義大利語。', 'Pronunciation uses the voices built into your device. Ancient languages borrow the closest modern voice: Greek → Modern Greek; Hebrew and Aramaic → Modern Hebrew; Latin and Esperanto → Italian.'],
@@ -120,7 +118,7 @@ export const WHATS_NEW = [
     ['26 種語言並排對照：中文為主，加上 20 種世界主要語言、希臘文、希伯來文、亞蘭文、拉丁文和世界語；每個字都能點選發音。', '26 languages side by side: Chinese, 20 major world languages, Greek, Hebrew, Aramaic, Latin and Esperanto — every word can be pronounced.'],
     ['方位全圖：一個方塊四周同時擺出 19 種位置與路徑，標籤可換成任何一種語言。', 'The whole map: 19 positions and paths around one cube, labelled in any language you choose.'],
     ['六種測驗：看動畫選字、看字選動畫、跨語言互考、聽音選意思、對麥克風說出來、在 3D 全圖上指出來。', 'Six quiz modes: animation → word, word → animation, across languages, listening, speaking into the microphone, and pointing on the 3D map.'],
-    ['聖經出處：希臘文、希伯來文、亞蘭文每個介系詞出現在哪些經節、接甚麼格、恢復本常怎麼譯，並可直接對照原文與恢復本。', 'In the Bible: where every Greek, Hebrew and Aramaic preposition occurs, with which case, how the Recovery Version usually renders it, and the verse itself in both texts.'],
+    ['聖經出處：希臘文、希伯來文、亞蘭文每個介系詞出現在哪些經節、接甚麼格、恢復本常怎麼譯；點經節可看逐字的原文，並連到原文聖經對照恢復本。', 'In the Bible: where every Greek, Hebrew and Aramaic preposition occurs, with which case and how the Recovery Version usually renders it; tap a reference for the verse word by word, with a link to the Interlinear Bible.'],
     ['繁體中文、簡體中文、英文三種介面；可加到主畫面離線使用。', 'Traditional Chinese, Simplified Chinese and English interfaces; installable and usable offline.'],
   ] },
 ];

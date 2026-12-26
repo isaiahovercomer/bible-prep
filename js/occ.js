@@ -1,7 +1,7 @@
 // 聖經出處頁：某個希臘文／希伯來文／亞蘭文介系詞出現在哪些經節。
 // 統計資料（data/occ/*.json）是建置時從「原文對照聖經」資料庫算出來的；經文本身在點選時纔向該資料庫讀取。
 import { h, fill, add, LANG, CONCEPT, IDS, entry, icon, sheet, route, state } from './app.js';
-import { t, T, num, isEn, getUI, IL, IL_DATA, gram } from './i18n.js';
+import { t, T, num, isEn, getUI, IL, gram } from './i18n.js';
 
 let books = null; const cache = new Map();
 const getJSON = (url) => { if (!cache.has(url)) cache.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { cache.delete(url); throw e; })); return cache.get(url); };
@@ -28,7 +28,7 @@ export async function renderOcc(panel, key, q = {}) {
   if (route.page !== 'occ' || route.arg !== key) return;
   const B = Object.fromEntries(books.map((b) => [b.osis, b]));
   const uses = usages(key); const first = uses[0]; const code = first?.code || (data.lang === 'G' ? 'grc' : data.lang === 'A' ? 'arc' : 'hbo'); const L = LANG[code];
-  const bare = (x) => x.replace(/[\u0591-\u05c7]/g, '').length; const words = [...new Set(uses.map((u) => u.a.w))].sort((x, y) => bare(x) - bare(y)); // 最短的寫法當標題 const roms = [...new Set(uses.map((u) => u.a.r).filter(Boolean))];
+  const bare = (x) => x.replace(/[\u0591-\u05c7]/g, '').length; const us = [...uses].sort((x, y) => bare(x.a.w) - bare(y.a.w)); const words = [...new Set(us.map((u) => u.a.w))]; const roms = [...new Set(us.map((u) => u.a.r).filter(Boolean))]; // 標題用最短的寫法
   let filter = (q.c || '').replace(/[^gda]/g, ''); if (!data.cases) filter = '';
   const lg = code === 'grc' ? 'el' : 'he';
 
@@ -63,19 +63,17 @@ export async function renderOcc(panel, key, q = {}) {
   fill(root, back, head, stat, sections);
 
   const match = matcher(key);
+  // 經文視窗：原文取自本站的精簡逐章檔（STEPBible，CC BY 4.0）；恢復本經文不存放在本站，按鈕連到原文對照聖經。
   async function openVerse(osis, ch, v) {
-    const b = B[osis]; const box = h('div', { class: 'verse' }, h('h2', {}, `${bookName(b)} ${ch}:${v}`), h('p', { class: 'small' }, t('occ.loading')));
-    sheet(box);
+    const b = B[osis]; const title = h('h2', {}, `${bookName(b)} ${ch}:${v}`); const rtl = b.t !== 'NT';
+    const link = () => h('p', {}, h('a', { class: 'btn primary', href: `${IL}#${osis}.${ch}.${v}`, target: '_blank', rel: 'noopener' }, t('occ.open')));
+    const box = h('div', { class: 'verse' }, title, h('p', { class: 'small' }, t('occ.loading'))); sheet(box);
     try {
-      const src = b.t === 'NT' ? 'tagnt' : 'tahot'; const [orig, tr] = await Promise.all([getJSON(`${IL_DATA}data/${src}/${osis}/${ch}.json`), getJSON(`${IL_DATA}data/${isEn() ? 'rcv-en' : 'rcv-zh'}/${osis}/${ch}.json`).catch(() => null)]);
-      const ov = orig.verses.find((x) => x.n === v); const hit = new Set(); ov.w.forEach((w, i) => { if (match(w)) hit.add(i); });
-      const rtl = b.t !== 'NT';
-      const line = h('p', { class: 'orig', lang: rtl ? 'he' : 'el', dir: rtl ? 'rtl' : 'ltr' }, ov.w.map((w, i) => [h('span', { class: hit.has(i) ? 'hl' : '', title: w.g || '' }, w.t), /־$/.test(w.t) ? '' : ' ']));
-      const gl = [...hit].map((i) => ov.w[i].g).filter(Boolean);
-      const tv = tr?.verses.find((x) => x.n === v);
-      const trans = tv ? h('p', { class: 'trans' }, tv.tok ? tv.tok.map((k) => h('span', { class: k.a && k.a.some((i) => hit.has(i)) ? 'hl' : '' }, k.t)) : tv.text) : null;
-      fill(box, h('h2', {}, `${bookName(b)} ${ch}:${v}`), line, gl.length ? h('p', { class: 'small gloss' }, gl.join(' · ')) : null, trans,
-        h('p', {}, h('a', { class: 'btn', href: `${IL}#${osis}.${ch}.${v}`, target: '_blank', rel: 'noopener' }, t('occ.open'))));
-    } catch { fill(box, h('h2', {}, `${bookName(b)} ${ch}:${v}`), h('p', { class: 'warn' }, t('occ.fail')), h('p', {}, h('a', { class: 'btn', href: `${IL}#${osis}.${ch}.${v}`, target: '_blank', rel: 'noopener' }, t('occ.open')))); }
+      const chap = await getJSON(`data/v/${osis}/${ch}.json`); const ws = chap[v]; if (!ws) throw new Error('no verse');
+      const hit = ws.map((w) => match({ s: w[1], m: w[3] ? 'A' : '' })); const lg = rtl ? 'he' : 'el';
+      const line = h('p', { class: 'orig', lang: lg, dir: rtl ? 'rtl' : 'ltr' }, ws.map((w, i) => [h('span', { class: hit[i] ? 'hl' : '' }, w[0]), /־$/.test(w[0]) ? '' : ' ']));
+      const grid = h('div', { class: 'ilw', dir: rtl ? 'rtl' : 'ltr' }, ws.map((w, i) => h('span', { class: hit[i] ? 'on' : '' }, h('b', { lang: lg }, w[0]), h('small', { dir: 'ltr' }, w[2] || '·'))));
+      fill(box, title, line, grid, link());
+    } catch { fill(box, title, h('p', { class: 'warn' }, t('occ.fail')), link()); }
   }
 }

@@ -19,6 +19,7 @@
 | `js/i18n.js` | 介面文字（繁體／英文）、版本號、新功能介紹 |
 | `js/gen-hans.js` | 簡體中文對照表（自動產生） |
 | `data/lex.json`、`data/occ/*.json`、`data/books.json` | 聖經出處統計（自動產生） |
+| `data/v/<書卷>/<章>.json` | 精簡的逐章原文（STEPBible TAGNT／TAHOT，自動產生），供經節視窗顯示 |
 | `sw.js`、`manifest.webmanifest`、`icons/` | 離線快取、加到主畫面、圖示與連結預覽圖 |
 
 ## 怎麼改
@@ -27,11 +28,13 @@
 - **加一個概念**：在 `js/data-concepts.js` 的 `CONCEPTS` 加一筆、`js/scenes.js` 的 `SCENES` 加同名的場景，並在每種語言的表補上那一格。
 - **改了中文字**：重新產生簡體對照表 `OPENCC=<opencc-js 的路徑> node tools/build-hans.mjs`。
 - **改了希臘文／希伯來文／亞蘭文的出處鍵**：`node tools/build-occ.mjs <interlinear-bible>/data` 重新統計。
+- **原文資料庫更新了**：`node tools/build-verses.mjs <interlinear-bible>/data` 重新產生逐章原文。
 - **改版**：`js/i18n.js` 的 `VERSION` 與 `sw.js` 的 `VERSION` 一起改，並在 `WHATS_NEW`（只放新增的功能）與 `CHANGELOG.md`（工作日誌）各記一筆。
 - **連結預覽圖**：用瀏覽器開 `tools/og.html`（1200×630）截圖，存成 `icons/og-image.png`。
 
 ## 資料來源與授權
 
 - 原文經文、Strong 編號：STEPBible TAGNT／TAHOT（CC BY 4.0），經由「原文對照聖經」資料庫。
-- 中、英文經文：聖經恢復本，© Living Stream Ministry／台灣福音書房。本站不存經文，點經節時纔向「原文對照聖經」讀取。
+- 聖經恢復本（© Living Stream Ministry／台灣福音書房）的經文不存放在本站；經節視窗的按鈕連到「原文對照聖經」對照閱讀。
+  「恢復本常見譯法」的次數是由該資料庫的逐字對照統計而來。
 - three.js（MIT）；希臘文、希伯來文字型是 Gentium Plus／Ezra SIL 的子集（SIL OFL 1.1，見 `fonts/LICENSE`）。
