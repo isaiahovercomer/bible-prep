@@ -38,6 +38,7 @@
     <option value="zh-Hant">繁</option><option value="zh-Hans">简</option><option value="en">EN</option>
   </select>
 </header>
+<div id="inapp" hidden></div>
 <nav class="tabs" aria-label="主選單">
   <a href="#/learn" data-page="learn">學習</a>
   <a href="#/map" data-page="map">全圖</a>
@@ -53,9 +54,30 @@
   </section>
   <section id="panel" tabindex="-1"></section>
 </main>
+<div id="boot" hidden></div>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2em;color:#fff">這個網頁需要開啟 JavaScript。This page needs JavaScript.</p></noscript>
-<script type="module" src="js/app.js"></script>
+<script>
+// 開不起來的時候（3D 功能被關掉、瀏覽器太舊、檔案沒載完），顯示說明和「用瀏覽器開啟」，不要只留一片空白
+(function () {
+  var shown = false;
+  function show(kind) {
+    if (shown || window.__ready) return; shown = true;
+    var en = !/^zh/i.test(navigator.language || 'zh'), url = location.origin + location.pathname, box = document.getElementById('boot');
+    var why = kind === 'webgl' ? (en ? '3D graphics (WebGL) is turned off or not supported in this browser.' : '這個瀏覽器關閉了或不支援 3D 繪圖（WebGL）。')
+      : (en ? 'The page did not finish loading: the browser may be too old, or the connection was interrupted.' : '網頁沒有載入完成：可能是瀏覽器版本太舊，或網路中斷。');
+    box.innerHTML = '<div class="bootcard"><h1>' + (en ? 'The 3D page cannot open here' : '這裏打不開 3D 畫面') + '</h1><p>' + why + '</p><p>' + (en ? 'Please open it in Chrome or Safari.' : '請改用 Chrome 或 Safari 開啟。') + '</p>'
+      + '<p><a class="btn primary" href="' + url + '?openExternalBrowser=1' + location.hash + '" target="_blank" rel="noopener">' + (en ? 'Open in browser' : '用瀏覽器開啟') + '</a> <button class="btn" type="button" onclick="location.reload()">' + (en ? 'Reload' : '重新載入') + '</button></p>'
+      + '<p class="small bootlink">' + url + '</p></div>';
+    box.hidden = false;
+  }
+  window.__bootFail = show;
+  try { var c = document.createElement('canvas'), gl = window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')); if (!gl) show('webgl'); else { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { show('webgl'); }
+  window.addEventListener('error', function () { if (!window.__ready) show('load'); }, true);
+  setTimeout(function () { show('load'); }, 15000);
+})();
+</script>
+<script type="module" src="js/app.js" onerror="window.__bootFail&&window.__bootFail('load')"></script>
 </body>
 </html>

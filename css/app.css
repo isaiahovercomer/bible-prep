@@ -290,3 +290,14 @@ table.mini{border-collapse:collapse;font-size:13px}table.mini th{text-align:star
 #btnTheme{width:34px;padding:0;justify-content:center;color:var(--gold)}
 @media (max-width:459px){#btnTheme{display:none}}
 @media (min-width:900px){.themes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 開不起來時的說明、App 內建瀏覽器的提示 */
+#boot{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}
+#boot[hidden],#inapp[hidden]{display:none}
+.bootcard{max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px}
+.bootcard h1{color:var(--gold)}
+.bootlink{user-select:all;-webkit-user-select:all;word-break:break-all;margin-top:10px}
+#inapp{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:var(--card2);border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}
+#inapp span{flex:1;min-width:0}
+#inapp a{flex:none;white-space:nowrap;background:var(--gold);color:var(--on-gold);text-decoration:none;font-weight:700;border-radius:99px;padding:4px 12px}
+#inapp button{flex:none;width:30px;height:30px;border-radius:50%;border:none;background:none;color:var(--muted);font-size:18px;line-height:1}

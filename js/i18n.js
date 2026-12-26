@@ -1,7 +1,7 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.4.0';
+export const VERSION = '1.4.1';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
@@ -20,6 +20,8 @@ export const STR = {
   'l.tr': ['主體', 'figure'], 'l.lm': ['參照物', 'reference'], 'l.speaker': ['說話者', 'speaker'], 'l.listener': ['聽者', 'listener'], 'l.observer': ['觀察者', 'observer'],
   'l.event': ['事件', 'event'], 'l.time': ['時間 →', 'time →'], 'l.now': ['現在', 'now'], 'l.limit': ['期限', 'time limit'], 'l.facing': ['正面朝這邊', 'facing this way'], 'l.means': ['憑藉', 'the means'], 'l.pattern': ['樣式', 'pattern'],
   'more.theme': ['主題', 'Theme'],
+  'inapp.line': ['你在 LINE 裏面開啟，發音和麥克風可能不能用。', 'Opened inside LINE: sound and the microphone may not work here.'], 'inapp.other': ['你在 App 內建的瀏覽器裏，發音和麥克風可能不能用；請從選單選「以瀏覽器開啟」。', 'This is an in-app browser: sound and the microphone may not work. Choose “Open in browser” from the menu.'], 'inapp.open': ['改用瀏覽器', 'Open in browser'],
+  noTTS: ['這個瀏覽器不支援發音，請改用 Chrome 或 Safari 開啟。', 'This browser cannot speak. Please open the page in Chrome or Safari.'], newVersion: ['有新版本，重新整理後生效。', 'A new version is ready — reload to use it.'],
   'chains': ['恢復本裏連用的介系詞', 'Prepositions used together'], 'chainsHint': ['同一節裏接連用了幾個介系詞，各有所指。點任何一個，就看它的動畫。', 'Several prepositions stand side by side in one verse, each with its own sense. Tap one to see its animation.'], 'openIL': ['在原文聖經打開這一節', 'Open this verse in the interlinear Bible'],
   'l.source': ['源頭', 'source'], 'l.goal': ['歸宿', 'goal'], 'l.cause': ['原因', 'cause'], 'l.base': ['根基', 'foundation'], 'l.standard': ['標準', 'standard'], 'l.excluded': ['除外', 'left out'],
   // 舞台按鈕

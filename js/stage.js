@@ -1,5 +1,5 @@
 // 3D 舞台：three.js 場景、鏡頭操作（滑鼠／觸控／鍵盤）、循環動畫、標籤、縮圖、點選。
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.min.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { SCENES, OVERVIEW } from './scenes.js';
 
@@ -266,7 +266,7 @@ export class Stage {
     if (this.mode === 'overview') { // 全圖的標籤多：由近到遠排，重疊的往上或往下讓開
       const placed = []; items.sort((a, b) => a.z - b.z);
       for (const it of items) {
-        const w = (it.d._w ??= it.d.offsetWidth), hh = (it.d._h ??= it.d.offsetHeight); const x = it.s.x; let y = it.s.y;
+        const w = it.d._w || (it.d._w = it.d.offsetWidth), hh = it.d._h || (it.d._h = it.d.offsetHeight); const x = it.s.x; let y = it.s.y;
         for (let n = 0; n < 8; n++) { const hit = placed.find((r) => Math.abs(r.x - x) < (r.w + w) / 2 + 3 && Math.abs(r.y - y) < (r.h + hh) / 2 + 2); if (!hit) break; y = y <= hit.y ? hit.y - (hit.h + hh) / 2 - 3 : hit.y + (hit.h + hh) / 2 + 3; }
         placed.push({ x, y, w, h: hh }); it.s.y = y;
       }

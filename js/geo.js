@@ -1,5 +1,5 @@
 // 共用的幾何小工具與配色
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.min.js';
 // 四套配色：gold＝主體（球）與路徑、cream＝參照物、edge＝參照物的邊線；其餘是配角與舞台
 export const PALETTES = {
   navy: { gold: 0xf5c451, goldDim: 0x8f7436, cream: 0xf6ecd0, edge: 0xf5c451, solidEdge: 0xffffff, blue: 0x62a8ff, green: 0x66d6a0, red: 0xff6a5c, silver: 0xcfd8ea, river: 0x3b8fe0, road: 0x3a4a78,

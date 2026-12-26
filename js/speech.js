@@ -1,5 +1,6 @@
 // 發音（裝置內建語音）與語音辨識（測驗的口說題）
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+export const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance === 'function';
 const norm = (s) => String(s || '').replace(/_/g, '-').toLowerCase();
 let voices = [];
 function load() { voices = synth ? synth.getVoices() : []; return voices; }

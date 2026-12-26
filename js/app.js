@@ -5,7 +5,7 @@ import { LANGS, LANG_GROUPS, LANG_NOTES, WORDS } from './data-langs.js';
 import { CATS, CONCEPTS, NOTES, CASES, CHAINS } from './data-concepts.js';
 import { t, T, gram, hans, num, setUI, getUI, isEn, VERSION, WHATS_NEW, THEMES, IL, PORTAL } from './i18n.js';
 import { setPalette, PALETTES } from './geo.js';
-import { speak, stopSpeak } from './speech.js';
+import { speak, stopSpeak, canSpeak } from './speech.js';
 import { renderQuiz, leaveQuiz } from './quiz.js';
 import { renderOcc } from './occ.js';
 
@@ -65,7 +65,7 @@ export function shortWord(code, id, n = 1) { const e = entry(code, id); return e
 export function mapWord(code, id) { let w = shortWord(code, id).replace(/\s*[…〜~]\s*/g, '').replace(/（[^）]*）|\([^)]*\)/g, '').trim(); if (code === 'zh' && w.length > 2) w = w.replace(/^在/, ''); return w; }
 export const langName = (l) => T(l);
 export function ttsLang(l) { if (l.code === 'zh' && getUI() === 'zh-Hans') return { ...l, tts: ['zh-CN', 'zh-TW', 'zh'] }; return l; }
-export function say(code, words) { const l = LANG[code]; return speak(words, ttsLang(l), { onFail: () => toast(t('noVoice', langName(l))) }); }
+export function say(code, words) { const l = LANG[code]; if (!canSpeak) { toast(t('noTTS')); return Promise.resolve(false); } return speak(words, ttsLang(l), { onFail: () => toast(t('noVoice', langName(l))) }); }
 export function sayEntry(code, id, n = 9) { const e = entry(code, id); if (!e.none) say(code, e.alts.slice(0, n).map((a) => a.w)); }
 
 // ── 小工具 ──
@@ -255,7 +255,7 @@ function renderMore() {
   const uiSel = h('div', { class: 'chips' }, [['zh-Hant', '繁體中文'], ['zh-Hans', '简体中文'], ['en', 'English']].map(([v, n]) => h('button', { class: v === state.ui ? 'on' : '', onclick: () => changeUI(v) }, n)));
   const themeSel = h('div', { class: 'themes' }, THEMES.map((th) => h('button', { class: 'theme' + (th.id === state.theme ? ' on' : ''), 'aria-pressed': String(th.id === state.theme), onclick: () => changeTheme(th.id) },
     h('i', { style: `background:${th.sw[0]}` }, h('b', { style: `background:${th.sw[1]}` }), h('u', { style: `background:${th.sw[2]}` })), h('span', {}, T(th)), h('small', {}, T(th.sub)))));
-  const share = h('button', { class: 'btn', onclick: async () => { const url = `${location.origin}${location.pathname}#/learn/${state.id}?l=${state.langs.join(',')}`; try { if (navigator.share) await navigator.share({ title: t('app'), url }); else { await navigator.clipboard.writeText(url); toast(t('copied')); } } catch {} } }, t('more.share'));
+  const share = h('button', { class: 'btn', onclick: async () => { const url = `${location.origin}${location.pathname}#/learn/${state.id}?l=${state.langs.join(',')}`; try { if (navigator.share) await navigator.share({ title: t('app'), text: t('app'), url }); else { await navigator.clipboard.writeText(`${t('app')}\n${url}`); toast(t('copied')); } } catch {} } }, t('more.share'));
   return h('div', { class: 'page' },
     h('h1', {}, t('app')), h('p', { class: 'lead' }, t('tagline')),
     h('h2', {}, t('more.ui')), uiSel,
@@ -267,7 +267,7 @@ function renderMore() {
     h('h2', {}, t('more.sources')), h('ul', {}, ['more.src1', 'more.src2', 'more.src3', 'more.src4'].map((k) => h('li', {}, t(k)))),
     h('h2', {}, t('more.links')), h('p', {}, h('a', { class: 'btn', href: IL, target: '_blank', rel: 'noopener' }, t('more.il')), ' ', h('a', { class: 'btn', href: PORTAL, target: '_blank', rel: 'noopener' }, t('more.portal'))));
 }
-function changeUI(v) { state.ui = v; save(); setUI(v); applyChrome(); stage.refreshLabels(); if (route.page === 'learn') stage.load(state.id); renderPanel(); }
+function changeUI(v) { state.ui = v; save(); setUI(v); applyChrome(); stage.refreshLabels(); if (route.page === 'learn') stage.load(state.id); renderPanel(); showInApp(); }
 
 // ── 語言選擇 ──
 export function sheet(content, { onClose } = {}) {
@@ -308,4 +308,21 @@ $('#stage canvas').addEventListener('pointerdown', () => { $('#dragHint').classL
 setTimeout(() => $('#dragHint').classList.add('gone'), 9000);
 applyChrome(); onRoute(); buildThumbs();
 if (!state.seen) openLangSheet();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+// App 內建瀏覽器（LINE 等）：發音、麥克風常常不能用，給一條提示和「改用瀏覽器開啟」
+const UA = navigator.userAgent || ''; const inApp = /\bLine\//i.test(UA) ? 'line' : /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(UA) ? 'other' : '';
+function showInApp() {
+  const bar = $('#inapp'); if (!inApp || state.inAppOk) { bar.hidden = true; return; }
+  const ext = `${location.origin}${location.pathname}?openExternalBrowser=1${location.hash}`;
+  fill(bar, h('span', {}, t(inApp === 'line' ? 'inapp.line' : 'inapp.other')), inApp === 'line' ? h('a', { href: ext, target: '_blank', rel: 'noopener' }, t('inapp.open')) : null,
+    h('button', { type: 'button', 'aria-label': t('close'), onclick: () => { state.inAppOk = true; save(); bar.hidden = true; } }, '×'));
+  bar.hidden = false;
+}
+showInApp();
+if (/[?&]openExternalBrowser=/.test(location.search) && !inApp) history.replaceState(null, '', location.pathname + location.hash); // 已經在外部瀏覽器了，把參數拿掉
+window.__ready = true; $('#boot').hidden = true;
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // 有新版時：剛打開不久就自動換成新版，免得一直看到舊的；已經用了一陣子就只提示
+  const had = !!navigator.serviceWorker.controller, t0 = Date.now(); let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || reloaded) return; reloaded = true; if (Date.now() - t0 < 20000 && route.page !== 'quiz') location.reload(); else toast(t('newVersion')); });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
