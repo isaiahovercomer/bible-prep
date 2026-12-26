@@ -3,7 +3,8 @@ import { Stage } from './stage.js';
 import { OVERVIEW_IDS } from './scenes.js';
 import { LANGS, LANG_GROUPS, LANG_NOTES, WORDS } from './data-langs.js';
 import { CATS, CONCEPTS, NOTES, CASES, CHAINS } from './data-concepts.js';
-import { t, T, gram, hans, num, setUI, getUI, isEn, VERSION, WHATS_NEW, IL, PORTAL } from './i18n.js';
+import { t, T, gram, hans, num, setUI, getUI, isEn, VERSION, WHATS_NEW, THEMES, IL, PORTAL } from './i18n.js';
+import { setPalette, PALETTES } from './geo.js';
 import { speak, stopSpeak } from './speech.js';
 import { renderQuiz, leaveQuiz } from './quiz.js';
 import { renderOcc } from './occ.js';
@@ -29,13 +30,21 @@ export const IDS = CONCEPTS.map((c) => c.id);
 
 // ── 狀態 ──
 const KEY = 'prep.v1';
-const DEFAULT = { ui: null, langs: ['zh', 'en', 'grc', 'hbo'], id: 'in', cat: 'place', tags: true, speed: 1, rotate: false, mapLang: 'zh', seen: false, quiz: {} };
+const DEFAULT = { ui: null, langs: ['zh', 'en', 'grc', 'hbo'], id: 'in', cat: 'place', tags: true, speed: 1, rotate: false, mapLang: 'zh', seen: false, quiz: {}, theme: 'navy' };
 export const state = Object.assign({}, DEFAULT, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 state.langs = (state.langs || []).filter((c) => LANG[c]); if (!state.langs.length) state.langs = [...DEFAULT.langs];
 if (!CONCEPT[state.id]) state.id = 'in';
 if (!state.ui) { const n = (navigator.language || 'zh-TW').toLowerCase(); state.ui = n.startsWith('zh') ? (/(cn|sg|hans)/.test(n) ? 'zh-Hans' : 'zh-Hant') : 'en'; }
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 setUI(state.ui);
+// ── 主題：網頁配色（CSS 變數）和 3D 場景配色一起換；要在建立舞台以前先套用 ──
+if (!PALETTES[state.theme]) state.theme = 'navy';
+function applyThemeBase() {
+  const th = THEMES.find((x) => x.id === state.theme) || THEMES[0]; document.documentElement.dataset.theme = th.id; setPalette(th.id);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', th.bar); document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', th.light ? 'light' : 'dark');
+}
+applyThemeBase();
+function changeTheme(v) { if (v === state.theme) return; state.theme = v; save(); applyThemeBase(); stage.applyTheme(); thumbs.clear(); thumbWait.clear(); renderPanel(); buildThumbs(); }
 
 export let lex = {};
 fetch('data/lex.json').then((r) => r.json()).then((j) => { lex = j; if (route.page === 'learn') renderPanel(); }).catch(() => {});
@@ -66,6 +75,7 @@ const ICON = {
   play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', rotate: '<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>',
   tag: '<path d="M3 12V4h8l10 10-8 8L3 12zm4.5-5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>', home: '<path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/>',
   cube: '<path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.5 3.6L12 11.5 5.5 7.9 12 4.3zM5 9.6l6 3.3v6.6l-6-3.3V9.6zm8 9.9v-6.6l6-3.3v6.6l-6 3.3z"/>',
+  palette: '<path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>',
   cam: '<path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/>', full: '<path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/>',
   vol: '<path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8.3v2.1a7 7 0 0 1 0 12.4v2.1a9 9 0 0 0 0-16.6z"/>', book: '<path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2V3zm2 2v12.2c.3-.1.6-.2 1-.2h9V6a1 1 0 0 0-1-1H7zm1 14a1 1 0 0 0 0 2h9v-2H8z"/>',
   left: '<path d="m14 6-6 6 6 6 1.4-1.4L10.8 12l4.6-4.6z"/>', right: '<path d="m10 6-1.4 1.4L13.2 12l-4.6 4.6L10 18l6-6z"/>', globe: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-3.5A8 8 0 0 1 18.9 8zM12 4c.8 1 1.5 2.4 1.9 4h-3.8c.4-1.6 1.1-3 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a17 17 0 0 0 0 4H4.3zm.8 2h3a15 15 0 0 0 1.3 3.5A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.300-3.5A15 15 0 0 0 8.100 8zM12 20c-.8-1-1.5-2.400-1.900-4h3.800c-.4 1.600-1.100 3-1.900 4zm2.300-6H9.700a15 15 0 0 1 0-4h4.600a15 15 0 0 1 0 4zm.300 5.500A15 15 0 0 0 15.900 16h3a8 8 0 0 1-4.300 3.500zM16.300 14a17 17 0 0 0 0-4h3.400a8 8 0 0 1 0 4h-3.400z"/>',
@@ -89,9 +99,11 @@ export function thumbImg(id, cls = 'thumb') {
   if (thumbs.has(id)) img.src = thumbs.get(id); else { if (!thumbWait.has(id)) thumbWait.set(id, []); thumbWait.get(id).push(img); }
   return img;
 }
+let thumbGen = 0;
 function buildThumbs() {
-  const todo = IDS.filter((id) => !thumbs.has(id)); let i = 0;
+  const gen = ++thumbGen; const todo = IDS.filter((id) => !thumbs.has(id)); let i = 0;
   const stepFn = () => {
+    if (gen !== thumbGen) return; // 換了主題：舊的一輪停下來
     if (stage.busy) { setTimeout(stepFn, 300); return; }
     for (let n = 0; n < 3 && i < todo.length; n++, i++) { const id = todo[i]; try { const url = stage.thumb(id, 168); thumbs.set(id, url); (thumbWait.get(id) || []).forEach((im) => { im.src = url; }); thumbWait.delete(id); } catch (e) { console.warn(e); } }
     if (i < todo.length) setTimeout(stepFn, 30);
@@ -241,10 +253,13 @@ function renderTable() {
 // ── 更多 ──
 function renderMore() {
   const uiSel = h('div', { class: 'chips' }, [['zh-Hant', '繁體中文'], ['zh-Hans', '简体中文'], ['en', 'English']].map(([v, n]) => h('button', { class: v === state.ui ? 'on' : '', onclick: () => changeUI(v) }, n)));
+  const themeSel = h('div', { class: 'themes' }, THEMES.map((th) => h('button', { class: 'theme' + (th.id === state.theme ? ' on' : ''), 'aria-pressed': String(th.id === state.theme), onclick: () => changeTheme(th.id) },
+    h('i', { style: `background:${th.sw[0]}` }, h('b', { style: `background:${th.sw[1]}` }), h('u', { style: `background:${th.sw[2]}` })), h('span', {}, T(th)), h('small', {}, T(th.sub)))));
   const share = h('button', { class: 'btn', onclick: async () => { const url = `${location.origin}${location.pathname}#/learn/${state.id}?l=${state.langs.join(',')}`; try { if (navigator.share) await navigator.share({ title: t('app'), url }); else { await navigator.clipboard.writeText(url); toast(t('copied')); } } catch {} } }, t('more.share'));
   return h('div', { class: 'page' },
     h('h1', {}, t('app')), h('p', { class: 'lead' }, t('tagline')),
     h('h2', {}, t('more.ui')), uiSel,
+    h('h2', {}, t('more.theme')), themeSel,
     h('h2', {}, t('langs')), h('button', { class: 'btn', onclick: openLangSheet }, `${t('langs')}（${state.langs.length}）`), ' ', share,
     h('h2', {}, t('more.howto')), h('ul', {}, ['more.h5', 'more.h1', 'more.h2', 'more.h3', 'more.h4'].map((k) => h('li', {}, t(k)))), h('p', { class: 'small' }, t('more.voice')),
     h('h2', {}, t('more.new')), WHATS_NEW.map((w) => h('div', { class: 'new' }, h('h3', {}, `v${w.v} · ${w.date}`), h('ul', {}, w.items.map((it) => h('li', {}, T(it)))))),
@@ -277,7 +292,7 @@ function openLangSheet() {
 // ── 外框文字（依介面語言） ──
 function applyChrome() {
   $('#brandText').textContent = t('app'); fill($('#btnLangs'), icon('globe'), h('span', {}, `${t('langs')} ${state.langs.length}`)); $('#btnLangs').title = t('pickLangs');
-  $('#uiSel').value = state.ui; $('#dragHint').textContent = t('dragHint');
+  $('#uiSel').value = state.ui; $('#dragHint').textContent = t('dragHint'); fill($('#btnTheme'), icon('palette')); $('#btnTheme').title = t('more.theme'); $('#btnTheme').setAttribute('aria-label', t('more.theme'));
   document.querySelectorAll('.tabs a').forEach((a) => { fill(a, icon(a.dataset.page), h('span', {}, t('tab.' + a.dataset.page))); });
   $('#stage canvas').setAttribute('aria-label', t('dragHint')); buildControls();
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('tagline'));
@@ -286,6 +301,7 @@ function applyChrome() {
 // ── 啟動 ──
 $('#btnLangs').addEventListener('click', openLangSheet);
 $('#uiSel').addEventListener('change', (e) => changeUI(e.target.value));
+$('#btnTheme').addEventListener('click', () => { const n = THEMES[(THEMES.findIndex((x) => x.id === state.theme) + 1) % THEMES.length]; changeTheme(n.id); toast(`${t('more.theme')}：${T(n)}`); });
 addEventListener('hashchange', onRoute);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sheet').hidden) $('#sheet .x')?.click(); });
 $('#stage canvas').addEventListener('pointerdown', () => { $('#dragHint').classList.add('gone'); }, { once: true });

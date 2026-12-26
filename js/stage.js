@@ -17,12 +17,12 @@ export class Kit {
   }
   add(o) { this.g.add(o); return o; }
   mat(color, o = {}) { return new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, ...o }); }
-  glass(color, opacity) { return new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 0.25, metalness: 0, depthWrite: false, side: THREE.DoubleSide }); }
+  glass(color, opacity) { return new THREE.MeshStandardMaterial({ color, transparent: true, opacity: Math.min(0.92, opacity * (COL.glassK || 1)), roughness: 0.25, metalness: 0, depthWrite: false, side: THREE.DoubleSide }); }
   box(w, h, d, pos, { color = COL.cream, opacity = 0.24, edges = true, floor = false, solid = false } = {}) {
     const geo = new THREE.BoxGeometry(w, h, d);
     const m = new THREE.Mesh(geo, solid ? this.mat(color) : this.glass(color, opacity));
     m.position.copy(toV(pos)); m.renderOrder = 2;
-    if (edges) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: solid ? 0xffffff : COL.gold, transparent: true, opacity: solid ? 0.25 : 0.9 })); m.add(e); m.userData.edges = e; }
+    if (edges) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: solid ? COL.solidEdge : COL.edge, transparent: true, opacity: solid ? 0.25 : 0.9 })); m.add(e); m.userData.edges = e; }
     if (floor) this.floors.push({ m, w, d, top: h / 2 });
     return this.add(m);
   }
@@ -30,12 +30,12 @@ export class Kit {
     const sh = new THREE.Shape(); sh.moveTo(-len / 2, 0); sh.lineTo(len / 2, 0); sh.lineTo(len / 2, height); sh.closePath();
     const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false }); geo.translate(0, 0, -depth / 2);
     const m = new THREE.Mesh(geo, this.glass(COL.cream, opacity)); m.renderOrder = 2;
-    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: COL.gold, transparent: true, opacity: 0.9 }))); return this.add(m);
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: COL.edge, transparent: true, opacity: 0.9 }))); return this.add(m);
   }
   cube({ size = 1.6, pos, face = false, floor = true, opacity = 0.24 } = {}) {
     const c = this.box(size, size, size, pos || [0, size / 2, 0], { floor, opacity });
     if (face) { // 兩隻眼睛＋地上的箭頭，表示「正面」朝 +Z
-      const eye = new THREE.SphereGeometry(size * 0.07, 16, 12); const em = this.mat(0x24345f);
+      const eye = new THREE.SphereGeometry(size * 0.07, 16, 12); const em = this.mat(COL.eye);
       for (const sx of [-1, 1]) { const e = new THREE.Mesh(eye, em); e.position.set(sx * size * 0.2, size * 0.15, size / 2 + 0.01); c.add(e); }
       const mouth = new THREE.Mesh(new THREE.TorusGeometry(size * 0.13, size * 0.022, 8, 20, Math.PI), em); mouth.rotation.z = Math.PI; mouth.position.set(0, -size * 0.1, size / 2 + 0.01); c.add(mouth);
     }
@@ -45,8 +45,17 @@ export class Kit {
     const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), this.mat(color, { roughness: 0.32, metalness: 0.15, emissive: color, emissiveIntensity: emissive }));
     m.userData.r = r; m.renderOrder = 1;
     if (shadow) {
-      const s = new THREE.Mesh(new THREE.CircleGeometry(r * 1.15, 24), new THREE.MeshBasicMaterial({ color: 0x000814, transparent: true, opacity: 0.35, depthWrite: false }));
+      const s = new THREE.Mesh(new THREE.CircleGeometry(r * 1.15, 24), new THREE.MeshBasicMaterial({ color: COL.shadow, transparent: true, opacity: COL.shadowA, depthWrite: false }));
       s.rotation.x = -Math.PI / 2; s.renderOrder = 3; this.add(s); m.userData.shadow = s; this.balls.push(m);
+    }
+    if (COL.face && r >= 0.2) { // 可愛科普：主體有一張小臉（朝向預設鏡頭）
+      const f = new THREE.Group(); const em = new THREE.MeshBasicMaterial({ color: COL.eye });
+      for (const sx of [-1, 1]) {
+        const e = new THREE.Mesh(new THREE.SphereGeometry(r * 0.11, 10, 8), em); e.position.set(sx * r * 0.36, r * 0.2, r * 0.9); f.add(e);
+        const ch = new THREE.Mesh(new THREE.CircleGeometry(r * 0.14, 14), new THREE.MeshBasicMaterial({ color: 0xff8fa3, transparent: true, opacity: 0.75, depthWrite: false })); ch.position.set(sx * r * 0.64, -r * 0.06, r * 0.79).multiplyScalar(1.02); ch.lookAt(ch.position.clone().multiplyScalar(2)); f.add(ch);
+      }
+      const mo = new THREE.Mesh(new THREE.TorusGeometry(r * 0.15, r * 0.035, 6, 14, Math.PI), em); mo.rotation.z = Math.PI; mo.position.set(0, -r * 0.1, r * 0.97); f.add(mo);
+      f.rotation.y = Math.atan2(DEFAULT_DIR.x, DEFAULT_DIR.z); m.add(f);
     }
     return this.add(m);
   }
@@ -133,7 +142,7 @@ export class Kit {
       const s = b.userData.shadow; let fy = 0;
       for (const f of this.floors) { const c = f.m.position; const top = c.y + f.top; if (Math.abs(b.position.x - c.x) <= f.w / 2 && Math.abs(b.position.z - c.z) <= f.d / 2 && top <= b.position.y + 0.01) fy = Math.max(fy, top); }
       const h = Math.max(0, b.position.y - (b.userData.r || 0.24) - fy);
-      s.position.set(b.position.x, fy + 0.015, b.position.z); s.scale.setScalar(1 + h * 0.35); s.material.opacity = 0.38 / (1 + h * 1.1); s.visible = b.visible;
+      s.position.set(b.position.x, fy + 0.015, b.position.z); s.scale.setScalar(1 + h * 0.35); s.material.opacity = (COL.shadowA * 1.08) / (1 + h * 1.1); s.visible = b.visible;
     }
   }
   dispose() { this.g.traverse((o) => { o.geometry?.dispose?.(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach((x) => x.dispose()); }); this.g.removeFromParent(); }
@@ -149,13 +158,13 @@ export class Stage {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.renderer.setClearColor(0x000000, 0);
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x1b2a55, 1.15));
+    this.hemi = new THREE.HemisphereLight(0xffffff, COL.hemi, 1.15); this.scene.add(this.hemi);
     const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(3.5, 6, 4.5); this.scene.add(dl);
-    const dl2 = new THREE.DirectionalLight(0x9bbcff, 0.5); dl2.position.set(-4, 2, -3); this.scene.add(dl2);
+    this.fill = new THREE.DirectionalLight(COL.fill, 0.5); this.fill.position.set(-4, 2, -3); this.scene.add(this.fill);
     // 地面
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(8.5, 64), new THREE.MeshBasicMaterial({ color: COL.ground, transparent: true, opacity: 0.72, depthWrite: false }));
-    ground.rotation.x = -Math.PI / 2; ground.position.y = -0.002; this.scene.add(ground);
-    const grid = new THREE.GridHelper(16, 16, COL.grid, COL.grid); grid.material.transparent = true; grid.material.opacity = 0.42; grid.position.y = 0.001; this.scene.add(grid);
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(8.5, 64), new THREE.MeshBasicMaterial({ color: COL.ground, transparent: true, opacity: COL.groundA, depthWrite: false }));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -0.002; this.scene.add(ground); this.ground = ground;
+    this.grid = this._grid(); this.scene.add(this.grid);
     this.rim = new THREE.Mesh(new THREE.TorusGeometry(8.5, 0.02, 6, 96), new THREE.MeshBasicMaterial({ color: COL.goldDim })); this.rim.rotation.x = Math.PI / 2; this.scene.add(this.rim);
 
     this.controls = new OrbitControls(this.camera, this.canvas);
@@ -167,6 +176,14 @@ export class Stage {
     new ResizeObserver(() => this.resize()).observe(el); this.resize();
     this.camera.position.copy(V(0, 0.9, 0).addScaledVector(DEFAULT_DIR, 9.4)); this.controls.target.set(0, 0.9, 0);
     this._raf = this._raf.bind(this); requestAnimationFrame(this._raf);
+  }
+  _grid() { const g = new THREE.GridHelper(16, 16, COL.grid, COL.grid); g.material.transparent = true; g.material.opacity = COL.gridA; g.position.y = 0.001; return g; }
+  // 換主題：地面、格線、燈光換色，再把目前的場景重畫一次
+  applyTheme() {
+    this.hemi.groundColor.setHex(COL.hemi); this.fill.color.setHex(COL.fill);
+    this.ground.material.color.setHex(COL.ground); this.ground.material.opacity = COL.groundA; this.rim.material.color.setHex(COL.goldDim);
+    this.scene.remove(this.grid); this.grid.geometry.dispose(); this.grid.material.dispose(); this.grid = this._grid(); this.scene.add(this.grid);
+    if (this.mode === 'concept' && this.id) this.load(this.id); else if (this.mode === 'overview' && this._ov) this.loadOverview(...this._ov); else if (this.kit) this.blank();
   }
   resize() {
     const w = this.el.clientWidth || 300, h = this.el.clientHeight || 200;
@@ -192,6 +209,7 @@ export class Stage {
   }
   blank() { this.id = null; this.mode = 'blank'; this._swap(new Kit(this)); }
   loadOverview(ids, { hideWords = false } = {}) {
+    this._ov = [ids, { hideWords }];
     const kit = new Kit(this); OVERVIEW(kit, ids);
     for (const a of kit.anchors) kit.labels.push({ key: a.id, id: a.id, text: hideWords ? '？' : this.wordFor(a.id), pos: () => a.label, cls: 'word' + (hideWords ? ' q' : '') });
     this.id = null; this.mode = 'overview'; this._swap(kit);

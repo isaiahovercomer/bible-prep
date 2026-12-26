@@ -10,7 +10,7 @@ const { LANGS, LANG_GROUPS, LANG_NOTES, WORDS } = await import('../js/data-langs
 const C = await import('../js/data-concepts.js'); const I = await import('../js/i18n.js?x=' + Date.now());
 const set = new Set(); const add = (s) => { if (typeof s === 'string' && /[\u3400-\u9fff]/.test(s)) set.add(s); };
 const walk = (o) => { if (!o) return; if (typeof o === 'string') return; if (Array.isArray(o)) { if (o.length === 2 && typeof o[0] === 'string' && typeof o[1] === 'string') add(o[0]); else o.forEach(walk); return; } if (typeof o === 'object') { if (typeof o.zh === 'string') add(o.zh); Object.values(o).forEach(walk); } };
-[LANGS, LANG_GROUPS, LANG_NOTES, C.CATS, C.CONCEPTS, C.NOTES, C.CASES, C.GREEK_PREFIX, C.CHAINS, I.STR, I.WHATS_NEW].forEach(walk);
+[LANGS, LANG_GROUPS, LANG_NOTES, C.CATS, C.CONCEPTS, C.NOTES, C.CASES, C.GREEK_PREFIX, C.CHAINS, I.STR, I.WHATS_NEW, I.THEMES].forEach(walk);
 for (const v of Object.values(WORDS.zh)) { if (v.startsWith('=')) continue; v.split('|')[0].split(' / ').forEach(add); }
 for (const tbl of Object.values(WORDS)) for (const v of Object.values(tbl)) for (const m of v.matchAll(/⟦([^¦⟧]*)¦/g)) add(m[1]);
 ['全部'].forEach(add);

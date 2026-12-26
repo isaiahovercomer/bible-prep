@@ -25,12 +25,14 @@
 <meta name="twitter:image" content="https://bible-prep.pages.dev/icons/og-image.png">
 <link rel="preload" href="vendor/three.module.min.js" as="script" crossorigin>
 <link rel="modulepreload" href="js/app.js">
+<script>try{var s=JSON.parse(localStorage.getItem('prep.v1')||'{}');if(s.theme)document.documentElement.dataset.theme=s.theme}catch(e){}</script>
 <link rel="stylesheet" href="css/app.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body data-page="learn">
 <header class="top">
   <a class="brand" href="#/learn" aria-label="首頁"><img src="icons/favicon.svg" alt="" width="28" height="28"><span id="brandText">主恢復聖經介係詞互動學習</span></a>
+  <button id="btnTheme" class="pill" type="button" aria-label="主題"></button>
   <button id="btnLangs" class="pill" type="button">語言</button>
   <select id="uiSel" class="pill" aria-label="介面語言 / Interface language">
     <option value="zh-Hant">繁</option><option value="zh-Hans">简</option><option value="en">EN</option>

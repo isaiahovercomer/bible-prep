@@ -1,7 +1,7 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
@@ -19,6 +19,7 @@ export const STR = {
   // 3D 場景裏的標籤
   'l.tr': ['主體', 'figure'], 'l.lm': ['參照物', 'reference'], 'l.speaker': ['說話者', 'speaker'], 'l.listener': ['聽者', 'listener'], 'l.observer': ['觀察者', 'observer'],
   'l.event': ['事件', 'event'], 'l.time': ['時間 →', 'time →'], 'l.now': ['現在', 'now'], 'l.limit': ['期限', 'time limit'], 'l.facing': ['正面朝這邊', 'facing this way'], 'l.means': ['憑藉', 'the means'], 'l.pattern': ['樣式', 'pattern'],
+  'more.theme': ['主題', 'Theme'],
   'chains': ['恢復本裏連用的介系詞', 'Prepositions used together'], 'chainsHint': ['同一節裏接連用了幾個介系詞，各有所指。點任何一個，就看它的動畫。', 'Several prepositions stand side by side in one verse, each with its own sense. Tap one to see its animation.'], 'openIL': ['在原文聖經打開這一節', 'Open this verse in the interlinear Bible'],
   'l.source': ['源頭', 'source'], 'l.goal': ['歸宿', 'goal'], 'l.cause': ['原因', 'cause'], 'l.base': ['根基', 'foundation'], 'l.standard': ['標準', 'standard'], 'l.excluded': ['除外', 'left out'],
   // 舞台按鈕
@@ -37,7 +38,7 @@ export const STR = {
   prev: ['上一個', 'Previous'], next: ['下一個', 'Next'],
   langNote: ['這個語言的特色', 'How this language works'],
   'map.title': ['方位全圖', 'The whole map'],
-  'map.desc': ['同一個方塊，四周同時擺出各種位置（金球）和路徑（箭頭）。可以旋轉、縮放；點任何一個字，就進入它的動畫。', 'One cube with every position (balls) and path (arrows) around it. Rotate and zoom; tap any word to open its animation.'],
+  'map.desc': ['同一個方塊，四周同時擺出各種位置（小球）和路徑（箭頭）。可以旋轉、縮放；點任何一個字，就進入它的動畫。', 'One cube with every position (balls) and path (arrows) around it. Rotate and zoom; tap any word to open its animation.'],
   'map.lang': ['標籤語言', 'Label language'],
   'table.title': ['並排對照表', 'Side-by-side table'],
   'table.hint': ['點字聽發音；點最左欄看動畫。', 'Tap a word to hear it; tap the first column for its animation.'],
@@ -98,7 +99,7 @@ export const STR = {
   'more.h2': ['觸控：單指旋轉，雙指縮放與平移。', 'Touch: one finger rotates; two fingers zoom and pan.'],
   'more.h3': ['鍵盤（先點一下 3D 畫面）：方向鍵旋轉，＋／－ 縮放，W A S D 平移，Q E 升降，空白鍵暫停，R 重設，[ ] 換上一個／下一個。', 'Keyboard (click the 3D view first): arrows rotate, + / − zoom, W A S D pan, Q E raise / lower, Space pauses, R resets, [ ] previous / next.'],
   'more.h4': ['看影子：影子落在哪裏、離球多遠，就看得出「接觸」還是「不接觸」。', 'Watch the shadow: where it falls and how far it is from the ball shows contact or no contact.'],
-  'more.h5': ['金球是「主體」（要說明位置的東西），米色方塊是「參照物」（介係詞後面的名詞）。', 'The gold ball is the figure (what is being located); the cream cube is the reference (the noun after the preposition).'],
+  'more.h5': ['小球是「主體」（要說明位置的東西），方塊是「參照物」（介係詞後面的名詞）；顏色隨主題而不同。', 'The ball is the figure (what is being located); the cube is the reference (the noun after the preposition).'],
   'more.new': ['新功能', 'What’s new'],
   'more.cases': ['格位縮寫', 'Case abbreviations'],
   'more.sources': ['資料來源', 'Sources'],
@@ -114,7 +115,17 @@ export const STR = {
   offline: ['可離線使用', 'Works offline'],
 };
 
+// 主題：bar＝瀏覽器網址列的顏色；sw＝選單上的小色塊〔背景、參照物、主體〕
+export const THEMES = [
+  { id: 'navy', zh: '星空藍', en: 'Night blue', sub: { zh: '深色', en: 'dark' }, bar: '#0b1533', sw: ['#14235a', '#f6ecd0', '#f5c451'] },
+  { id: 'board', zh: '黑板', en: 'Chalkboard', sub: { zh: '深色・經典科學', en: 'dark · classic science' }, bar: '#12241b', sw: ['#1b382b', '#f3f0e4', '#f6d55c'] },
+  { id: 'paper', zh: '教科書', en: 'Textbook', sub: { zh: '淺色・經典科學', en: 'light · classic science' }, bar: '#f4efe1', light: true, sw: ['#f6f0de', '#2f5fa8', '#d9482b'] },
+  { id: 'pop', zh: '可愛科普', en: 'Cute science', sub: { zh: '淺色・可愛', en: 'light · cute' }, bar: '#fff8f3', light: true, sw: ['#d6f1fd', '#54c4f0', '#ffb703'] },
+];
 export const WHATS_NEW = [
+  { v: '1.3.0', date: '2026-12-27', items: [
+    ['新增三種主題，連 3D 動畫一起換色：黑板（深色・經典科學）、教科書（淺色・經典科學，方格紙上的紅球與藍方塊）、可愛科普（淺色，小球有一張臉）。原本的星空藍仍是預設，到「更多 → 主題」切換，下次打開會記得。', 'Three new themes that recolor the 3D scenes as well: Chalkboard (dark, classic science), Textbook (light, classic science — a red ball and a blue block on graph paper) and Cute science (light — the ball has a little face). Night blue remains the default; switch under More → Theme, and your choice is remembered.'],
+  ] },
   { v: '1.2.0', date: '2026-12-27', items: [
     ['新增「恢復本裏連用的介系詞」：羅十一36（本於、藉著、歸於）、弗四6（超越、貫徹、在…之內）、彼前一2（照著、藉著、以致）、受浸的三個介系詞等九組，列在相關概念底下，點任何一個就看它的動畫。', 'New: “Prepositions used together” — nine sets such as Rom. 11:36 (out from, through, to), Eph. 4:6 (over, through, in), 1 Pet. 1:2 (according to, in, unto) and the three prepositions of baptism, shown under the related concepts; tap any one to see its animation.'],
     ['概念說明依恢復本註解補齊：παρά「從…同…」（約一14註6）、πρός「向著」、εἰς「進入／以致／歸於」、ἐκ「出於」、ἐν 指範圍、ἐπί「靠著…的名」等，並加上對應的代表經節。', 'Concept notes now follow the Recovery Version footnotes — παρά “from with” (John 1:14, note 6), πρός “toward”, εἰς “into / unto”, ἐκ “out of”, ἐν as the sphere, ἐπί “upon the name” — with matching key verses.'],
