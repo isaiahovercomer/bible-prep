@@ -11,7 +11,7 @@
 | 位置 | 內容 |
 | --- | --- |
 | `index.html`、`css/app.css` | 頁面外框與樣式 |
-| `js/data-concepts.js` | 52 個「概念」：名稱、判別條件、跨語言觀察、容易混淆的概念、希臘文字首例字、代表經節 |
+| `js/data-concepts.js` | 60 個「概念」：名稱、判別條件、跨語言觀察、容易混淆的概念、希臘文字首例字、代表經節 |
 | `js/data-langs.js` | 26 種語言的詞彙表（每格：`詞|拼音|文法|聖經出處鍵`） |
 | `js/scenes.js` | 每個概念的 3D 場景，以及「方位全圖」 |
 | `js/stage.js`、`js/geo.js` | 3D 引擎：鏡頭、鍵盤、標籤、縮圖 |
@@ -24,7 +24,7 @@
 
 ## 怎麼改
 
-- **加一種語言**：在 `js/data-langs.js` 的 `LANGS` 加一筆，再在 `WORDS` 加一張 52 格的表。
+- **加一種語言**：在 `js/data-langs.js` 的 `LANGS` 加一筆，再在 `WORDS` 加一張 60 格的表。
 - **加一個概念**：在 `js/data-concepts.js` 的 `CONCEPTS` 加一筆、`js/scenes.js` 的 `SCENES` 加同名的場景，並在每種語言的表補上那一格。
 - **改了中文字**：重新產生簡體對照表 `OPENCC=<opencc-js 的路徑> node tools/build-hans.mjs`。
 - **改了希臘文／希伯來文／亞蘭文的出處鍵**：`node tools/build-occ.mjs <interlinear-bible>/data` 重新統計。

@@ -51,12 +51,17 @@ export async function renderOcc(panel, key, q = {}) {
     }));
   };
   if (data.cases) {
-    const tot = data.cases.g + data.cases.d + data.cases.a; const chip = (c, label, n) => h('button', { class: filter === c ? 'on' : '', onclick: () => { filter = c; caseChips.replaceWith(caseChips = mk()); drawList(); } }, `${label} ${num(n)}`);
+    const tot = data.cases.g + data.cases.d + data.cases.a; const chip = (c, label, n) => h('button', { class: filter === c ? 'on' : '', onclick: () => { filter = c; caseChips.replaceWith(caseChips = mk()); drawList(); drawRcv(); } }, `${label} ${num(n)}`);
     const mk = () => h('div', { class: 'chips' }, chip('', t('occ.all'), tot), ['g', 'd', 'a'].filter((c) => data.cases[c]).map((c) => chip(c, t('occ.' + c), data.cases[c])), filter.length > 1 ? chip(filter, [...filter].map((c) => t('occ.' + c)).join('＋'), [...filter].reduce((s, c) => s + data.cases[c], 0)) : null);
     let caseChips = mk(); sections.push(h('section', {}, h('h2', {}, t('occ.cases')), caseChips, h('p', { class: 'small' }, t('occ.caseNote'))));
   }
-  const rcv = isEn() ? data.rcv?.en : getUI() === 'zh-Hans' ? (data.rcv?.zhs || data.rcv?.zh) : data.rcv?.zh;
-  if (rcv?.length) { const max = rcv[0][1]; sections.push(h('section', {}, h('h2', {}, t('occ.rcv')), h('div', { class: 'bars' }, rcv.map(([w, n]) => h('div', { class: 'barrow' }, h('span', { class: 'bw' }, w), h('span', { class: 'bbar' }, h('i', { style: `width:${Math.max(3, (n / max) * 100)}%` })), h('span', { class: 'bc' }, num(n))))), h('p', { class: 'small' }, t(data.lang === 'G' ? 'occ.rcvNote' : 'occ.rcvNoteOT')))); }
+  const rcvBox = h('div', {});
+  const pickRcv = (o) => (isEn() ? o?.en : getUI() === 'zh-Hans' ? (o?.zhs || o?.zh) : o?.zh) || [];
+  const drawRcv = () => { // 選了某一種格，就只列那一種格的譯法
+    const rcv = pickRcv(filter.length === 1 && data.rcvc?.[filter] ? data.rcvc[filter] : data.rcv); if (!rcv.length) { fill(rcvBox); return; } const max = rcv[0][1];
+    fill(rcvBox, h('section', {}, h('h2', {}, t('occ.rcv'), filter.length === 1 && data.rcvc?.[filter] ? `（＋${t('occ.' + filter)}）` : ''), h('div', { class: 'bars' }, rcv.map(([w, n]) => h('div', { class: 'barrow' }, h('span', { class: 'bw' }, w), h('span', { class: 'bbar' }, h('i', { style: `width:${Math.max(3, (n / max) * 100)}%` })), h('span', { class: 'bc' }, num(n))))), h('p', { class: 'small' }, t(data.lang === 'G' ? 'occ.rcvNote' : 'occ.rcvNoteOT'))));
+  };
+  drawRcv(); sections.push(rcvBox);
   if (data.kv?.length) sections.push(h('section', {}, h('h2', {}, t('occ.key')), h('div', { class: 'vchips open' }, data.kv.map((r) => { const [o, c, v] = r.split('.'); return h('button', { onclick: () => openVerse(o, +c, +v) }, `${bookName(B[o], true)}${isEn() ? ' ' : ''}${c}:${v}`); }))));
   if (data.pfx?.length) sections.push(h('section', {}, h('h2', {}, t('occ.prefix')), h('div', { class: 'pfx' }, data.pfx.map((p) => h('div', {}, h('b', { lang: 'el' }, p.w), h('small', { lang: 'el' }, p.parts), h('span', {}, T(p.gloss)), (isEn() ? p.en : getUI() === 'zh-Hans' ? p.zhs || p.zh : p.zh)?.[0] ? h('em', {}, `${t('occ.rcvIs')}${(isEn() ? p.en : getUI() === 'zh-Hans' ? p.zhs || p.zh : p.zh)[0]}`) : null, h('small', {}, t('times', num(p.n))))))));
   sections.push(h('section', {}, h('h2', {}, t('occ.books')), listBox)); drawList();

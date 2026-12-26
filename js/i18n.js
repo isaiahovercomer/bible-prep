@@ -1,7 +1,7 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
 import { HANS } from './gen-hans.js';
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.1.0';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
@@ -19,6 +19,7 @@ export const STR = {
   // 3D 場景裏的標籤
   'l.tr': ['主體', 'figure'], 'l.lm': ['參照物', 'reference'], 'l.speaker': ['說話者', 'speaker'], 'l.listener': ['聽者', 'listener'], 'l.observer': ['觀察者', 'observer'],
   'l.event': ['事件', 'event'], 'l.time': ['時間 →', 'time →'], 'l.now': ['現在', 'now'], 'l.limit': ['期限', 'time limit'], 'l.facing': ['正面朝這邊', 'facing this way'], 'l.means': ['憑藉', 'the means'], 'l.pattern': ['樣式', 'pattern'],
+  'l.source': ['源頭', 'source'], 'l.goal': ['歸宿', 'goal'], 'l.cause': ['原因', 'cause'], 'l.base': ['根基', 'foundation'], 'l.standard': ['標準', 'standard'], 'l.excluded': ['除外', 'left out'],
   // 舞台按鈕
   'c.play': ['播放', 'Play'], 'c.pause': ['暫停', 'Pause'], 'c.speed': ['速度', 'Speed'], 'c.rotate': ['自動旋轉', 'Auto-rotate'], 'c.tags': ['顯示標示', 'Show labels'],
   'c.reset': ['重設視角', 'Reset view'], 'c.view': ['切換視角（正面／側面／俯視）', 'Switch view (front / side / top)'], 'c.shot': ['存成圖片', 'Save as image'], 'c.full': ['全螢幕', 'Fullscreen'],
@@ -113,6 +114,11 @@ export const STR = {
 };
 
 export const WHATS_NEW = [
+  { v: '1.1.0', date: '2026-12-26', items: [
+    ['新增 8 個概念，補齊恢復本常見的介系詞用法：從…身旁而來（παρά，「從…同」）、本於、歸於、因為、基於、超過、逐一（挨家挨戶）、除了…以外；每一個都有 3D 動畫和 26 種語言的說法。', 'Eight new concepts for prepositional senses prominent in the Recovery Version — from beside (παρά, “from with”), out of (source), unto, because of, on the basis of, more than, each (house to house) and except — each with a 3D animation and words in 26 languages.'],
+    ['聖經出處頁：會接不同格的希臘文介系詞，點選「所有格／間接受格／直接受格」，就分別列出那一種格在恢復本的譯法。', 'Occurrence pages: for Greek prepositions that take more than one case, choosing genitive / dative / accusative now shows the Recovery Version renderings for that case alone.'],
+    ['希臘文詞條補上 εἰς（往、為著）、πρός 與 παρά（與…同在）、ἐντός（在…中間）、ὑπέρ（替）等用法，並加上羅十一36、弗四6、徒二38 等處的說明。', 'Greek entries now include further uses of εἰς, πρός, παρά, ἐντός and ὑπέρ, with notes on Rom. 11:36, Eph. 4:6, Acts 2:38 and more.'],
+  ] },
   { v: '1.0.0', date: '2026-12-26', items: [
     ['52 個空間關係的 3D 循環動畫：位置、路徑、時間、關係、指示與來去，都可以自由旋轉、縮放，也能用鍵盤操作。', '52 looping 3D animations — location, motion, time, relations and deixis — that you can rotate, zoom and drive from the keyboard.'],
     ['26 種語言並排對照：中文為主，加上 20 種世界主要語言、希臘文、希伯來文、亞蘭文、拉丁文和世界語；每個字都能點選發音。', '26 languages side by side: Chinese, 20 major world languages, Greek, Hebrew, Aramaic, Latin and Esperanto — every word can be pronounced.'],

@@ -47,7 +47,7 @@ const byBase = new Map();
 for (const k of keys.values()) { if (!byBase.has(k.base)) byBase.set(k.base, []); byBase.get(k.base).push(k); }
 
 const acc = new Map(); // key -> data
-const get = (key) => { if (!acc.has(key)) acc.set(key, { n: 0, lemma: new Map(), books: new Map(), cases: { g: 0, d: 0, a: 0 }, zh: new Map(), en: new Map(), refs: new Set(), ot: 0, nt: 0 }); return acc.get(key); };
+const get = (key) => { if (!acc.has(key)) acc.set(key, { n: 0, lemma: new Map(), books: new Map(), cases: { g: 0, d: 0, a: 0 }, zh: new Map(), en: new Map(), zhc: {}, enc: {}, refs: new Set(), ot: 0, nt: 0 }); return acc.get(key); };
 const inc = (m, k) => m.set(k, (m.get(k) || 0) + 1);
 
 const NOM = /^(?:N|T|A|D|R|C|X|K|I|Q|S|F|P)-[123]?([NGDAV])[SP]/;
@@ -112,8 +112,8 @@ function scan(ver, testament) {
               const prefixOnly = /^H9\d\d\d$/.test(k.base) && !k.req;
               if (!prefixOnly) {
                 zh ??= rd(`rcv-zh/${b.osis}/${ch}.json`); en ??= rd(`rcv-en/${b.osis}/${ch}.json`);
-                const rz = rendering(tokOf(zh, v.n), i, ''); if (rz) inc(a.zh, rz);
-                const re = rendering(tokOf(en, v.n), i, ' '); if (re) inc(a.en, re.toLowerCase());
+                const rz = rendering(tokOf(zh, v.n), i, ''); if (rz) { inc(a.zh, rz); if (c) inc((a.zhc[c] ??= new Map()), rz); }
+                const re = rendering(tokOf(en, v.n), i, ' '); if (re) { inc(a.en, re.toLowerCase()); if (c) inc((a.enc[c] ??= new Map()), re.toLowerCase()); }
               }
             }
           });
@@ -151,9 +151,10 @@ for (const k of keys.values()) {
     const z = top(ps?.zh || new Map(), 1).map(x => x[0]);
     return { w, s, parts, gloss, n: ps?.n || 0, zh: z, zhs: z.map(toHans), en: top(ps?.en || new Map(), 1).map(x => x[0]) };
   });
+  const rcvc = {}; for (const c of Object.keys(a.zhc)) { const zh = top(a.zhc[c], 10); rcvc[c] = { zh, zhs: zh.map(([w, n]) => [toHans(w), n]), en: top(a.enc[c] || new Map(), 10) }; }
   const data = { key: k.key, lang: k.lang, lemma, n: a.n, v: a.refs.size, ot: a.ot, nt: a.nt, ...(hasCase ? { cases: a.cases } : {}), books: bookArr,
     rcv: (() => { const ot = k.lang !== 'G'; const ok = (l) => (!ot || (l.length && l[0][1] >= 3 && l[0][1] / a.n >= 0.15) ? l : []); // 舊約對齊品質較低：最常見的譯法不到一成五就不列
-      const zh = ok(top(a.zh, 8, ot ? PRON_ZH : null).filter(x => x[1] >= 2 || a.n < 12)); return { zh, zhs: zh.map(([w, n]) => [toHans(w), n]), en: ok(top(a.en, 8, ot ? PRON_EN : null).filter(x => x[1] >= 2 || a.n < 12)) }; })(), kv, ...(pfx.length ? { pfx } : {}) };
+      const zh = ok(top(a.zh, 8, ot ? PRON_ZH : null).filter(x => x[1] >= 2 || a.n < 12)); return { zh, zhs: zh.map(([w, n]) => [toHans(w), n]), en: ok(top(a.en, 8, ot ? PRON_EN : null).filter(x => x[1] >= 2 || a.n < 12)) }; })(), ...(hasCase ? { rcvc } : {}), kv, ...(pfx.length ? { pfx } : {}) };
   fs.writeFileSync(path.join(outDir, fileOf(k.key) + '.json'), JSON.stringify(data));
   lex[k.key] = { l: lemma, n: a.n, v: a.refs.size, ...(hasCase ? { c: [a.cases.g, a.cases.d, a.cases.a] } : {}) };
   console.log(k.key.padEnd(12), String(a.n).padStart(6), lemma.padEnd(14), '←', [...k.words].join(' / '), hasCase ? JSON.stringify(a.cases) : '', '|', top(a.zh, 4).map(x => x.join('×')).join(' '));

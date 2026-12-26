@@ -75,6 +75,13 @@ export const SCENES = {
   off(k) { k.cube(); const b = k.ball(); k.tags(b, TL); k.move(b, arcP(V(0, S + R, 0), V(2.6, R, 0), 0.55)); k.frame = { target: [0.6, 1.0, 0], dist: 10 }; },
   to(k) { k.cube(); const b = k.ball(); k.tags(b, TL); k.move(b, lineP(V(3.9, R, 0), V(H + R + 0.03, R, 0)), { endArrow: false }); k.frame = { target: [1, 0.8, 0], dist: 10.4 }; },
   from(k) { k.cube(); const b = k.ball(); k.tags(b, TL); k.move(b, lineP(V(H + R + 0.03, R, 0), V(3.9, R, 0))); k.frame = { target: [1, 0.8, 0], dist: 10.4 }; },
+  // 從…身旁而來（παρά＋所有格，「從…同」）：離開了，仍有一條線連著
+  fromwith(k) {
+    k.cube(); const b = k.ball(); k.tags(b, TL); const start = V(H + R + 0.04, R, 0);
+    k.ring([start.x, 0.02, 0], 0.32, { color: COL.goldDim }); const tie = k.dots(start, start, { n: 16, color: COL.cream, r: 0.045 });
+    k.move(b, lineP(start, V(3.9, R, 0))); k.frame = { target: [1, 0.8, 0], dist: 10.4 };
+    k.on(() => tie.userData.set([H + 0.03, 0.95, 0], b.position.clone().add(V(-0.1, R + 0.06, 0))));
+  },
   through(k) {
     k.cube({ floor: false }); k.ring([-H, H, 0], 0.4, { axis: 'x' }); k.ring([H, H, 0], 0.4, { axis: 'x' });
     const b = k.ball(); k.tags(b, TL); k.move(b, lineP(V(-3.2, H, 0), V(3.2, H, 0))); k.frame = { target: [0, 0.8, 0], dist: 10.8 };
@@ -167,6 +174,55 @@ export const SCENES = {
   about(k) {
     k.cube({ floor: false }); const b = k.ball(); const beam = k.dots([0, 0, 0], [0, 0, 0], { n: 9, color: COL.gold, r: 0.03 }); k.tags(b, TL); k.frame = { target: [0, 1.0, 0], dist: 10.6 };
     k.on((p) => { const a = 0.7 + Math.sin(p * TAU) * 1.15; b.position.set(Math.cos(a) * 2.3, 1.55, Math.sin(a) * 2.3); const d = b.position.clone().lerp(V(0, H, 0), 0.14); beam.userData.set(d, b.position.clone().lerp(V(0, H, 0), 0.72)); });
+  },
+
+  source(k) {
+    k.cube({ floor: false }); k.label('source', [0, S + 0.32, 0], 'tag lm'); const c = V(0, H, 0);
+    const b = k.ball(); k.tags(b, null); k.move(b, lineP(c, V(3.1, 0.5, 0.4)), { t0: 0.06, t1: 0.6 });
+    const outs = [[V(-2.2, 0.45, 2.3), 0.18], [V(-2.5, 0.45, -1.9), 0.32]].map(([to, d]) => { const o = k.ball({ r: 0.15, emissive: 0.25 }); k.dots(c, to, { n: 10, color: COL.goldDim, r: 0.03 }); return [o, lineP(c, to), d]; });
+    k.frame = { target: [0.3, 0.8, 0], dist: 10.8 };
+    k.on((p) => { for (const [o, path, d] of outs) o.position.copy(path(ez(seg(p, d, d + 0.5)))); });
+  },
+  unto(k) {
+    const c = k.cube({ size: 1.3, pos: [1.5, 0.65, 0], floor: false }); k.label('goal', [1.5, 1.62, 0], 'tag lm'); k.ring([0.84, 0.65, 0], 0.3, { axis: 'x', color: COL.goldDim });
+    const cream = c.material.color.clone(), gold = c.material.color.clone().setHex(COL.gold);
+    const b = k.ball(); k.tags(b, null); k.move(b, lineP(V(-3.4, 0.65, 0), V(1.5, 0.65, 0)), { t1: 0.62, endArrow: false }); k.frame = { target: [-0.5, 0.8, 0], dist: 10.6 };
+    k.on((p) => { const g = seg(p, 0.56, 0.72); b.scale.setScalar(1 - 0.7 * g); c.material.color.copy(cream).lerp(gold, g); c.material.opacity = 0.24 + 0.42 * g; });
+  },
+  because(k) {
+    const c = k.cube({ pos: [-1.7, H, 0] }); k.label('cause', [-1.7, S + 0.36, 0], 'tag lm'); const b = k.ball(); k.tags(b, null);
+    const wave = k.ring([-1.7, 0.03, 0], 1, { color: COL.cream, opacity: 0.9 }); const A = V(-0.8, 0.55, 0), B = V(1.45, 0.4, 0);
+    const link = k.dots(A, A, { n: 10, color: COL.gold, r: 0.04 }); const tip = k.cone(COL.gold, 0.11, 0.26); tip.rotation.z = -Math.PI / 2 - 0.07; k.frame = { target: [0, 0.9, 0], dist: 10.4 };
+    k.on((p) => {
+      const a = seg(p, 0.04, 0.3); c.scale.setScalar(1 + 0.07 * Math.sin(a * Math.PI * 3) * (1 - a)); wave.scale.setScalar(0.9 + a * 1.5); wave.material.opacity = (1 - a) * 0.9;
+      const q = ez(seg(p, 0.24, 0.52)); const head = A.clone().lerp(B, q); link.userData.set(A, head); tip.position.copy(head); tip.visible = q > 0.02;
+      const e = seg(p, 0.52, 0.92); b.position.set(1.9, R + Math.abs(Math.sin(e * Math.PI * 2)) * 0.9 * (1 - e * 0.6), 0); b.material.emissiveIntensity = 0.35 + (e > 0 ? 0.7 * (1 - e) : 0);
+    });
+  },
+  basis(k) {
+    k.box(3.4, 0.36, 2.4, [0, 0.18, 0], { opacity: 0.5, floor: true }); k.label('base', [-1.7, 0.66, 1.2], 'tag lm'); k.ring([0, 0.372, 0], 0.34);
+    const b = k.ball(); k.tags(b, null); const fr = k.box(1.3, 1.6, 1.3, [0, 1.16, 0], { opacity: 0.1 }); k.frame = { target: [0, 0.9, 0], dist: 9.8 };
+    k.on((p) => { const q = seg(p, 0, 0.22); b.position.set(0, 0.36 + R + (1 - q) * (1 - q) * 1.3, 0); const g = ez(seg(p, 0.3, 0.7)); fr.visible = g > 0.01; fr.scale.y = Math.max(0.001, g); fr.position.y = 0.36 + 0.8 * g; });
+  },
+  morethan(k) {
+    k.cube({ pos: [-1.0, H, 0] }); k.label('standard', [-1.0, S + 0.34, 0], 'tag lm'); k.dots([-0.2, S, 0], [2.7, S, 0], { n: 14 });
+    const b = k.ball(); k.tags(b, null); k.move(b, lineP(V(1.5, R, 0), V(1.5, S + 1.15, 0)), { t1: 0.66 }); k.frame = { target: [0.3, 1.35, 0], dist: 10.4 };
+    k.on(() => { b.material.emissiveIntensity = b.position.y > S + R ? 0.9 : 0.3; });
+  },
+  each(k) {
+    const xs = [-2.4, -0.8, 0.8, 2.4]; const cs = xs.map((x) => k.cube({ size: 0.9, pos: [x, 0.45, -0.75], floor: false }));
+    const pts = [V(-3.7, R, 0.35), ...xs.map((x) => V(x, R, 0.35))]; const path = (t) => { const f = Math.min(3.9999, t * 4); const i = Math.floor(f); return arcP(pts[i], pts[i + 1], 0.75)(f - i); };
+    const b = k.ball(); k.tags(b, null); for (const x of xs) k.label('lm', [x, 1.15, -0.75], 'tag lm');
+    k.move(b, path, { n: 48, ease: (t) => t, t0: 0.05, t1: 0.85, endArrow: false }); k.frame = { target: [0, 0.6, 0], dist: 11 };
+    k.on((p) => { const t = seg(p, 0.05, 0.85) * 4; cs.forEach((c, i) => { c.material.opacity = t >= i + 0.97 ? 0.62 : 0.2; }); });
+  },
+  except(k) {
+    const xs = [-2.6, -1.3, 0, 1.3, 2.6]; const cs = xs.map((x, i) => k.cube({ size: 0.8, pos: [x, 0.4, -0.6], floor: false, opacity: i === 2 ? 0.06 : 0.2 }));
+    cs[2].userData.edges.material.color.setHex(COL.red); k.ring([0, 0.02, -0.6], 0.78, { color: COL.red, opacity: 0.9 }); k.label('excluded', [0, 1.1, -0.6], 'tag lm absent');
+    const stops = [V(-3.8, R, 0.4), V(xs[0], R, 0.4), V(xs[1], R, 0.4), V(xs[3], R, 0.4), V(xs[4], R, 0.4)], hts = [0.7, 0.7, 1.3, 0.7];
+    const path = (t) => { const f = Math.min(3.9999, t * 4); const i = Math.floor(f); return arcP(stops[i], stops[i + 1], hts[i])(f - i); };
+    const b = k.ball(); k.tags(b, null); k.move(b, path, { n: 48, ease: (t) => t, t0: 0.05, t1: 0.85, endArrow: false }); k.frame = { target: [0, 0.6, 0], dist: 11.2 };
+    const order = [0, 1, 3, 4]; k.on((p) => { const t = seg(p, 0.05, 0.85) * 4; order.forEach((ci, i) => { cs[ci].material.opacity = t >= i + 0.97 ? 0.62 : 0.2; }); });
   },
 
   // ───────── 指示與來去 ─────────

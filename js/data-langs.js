@@ -1,5 +1,6 @@
 // 語言與詞彙資料。每一格：'詞|羅馬拼音|文法（格等）|聖經出處鍵'
 // 多個說法用「 / 」分開（拼音、文法、出處鍵都可照同樣順序對齊）。
+// 物件裏的鍵是概念的 id（except 等保留字也可以直接當鍵）。
 // '=xxx' 表示這個語言沒有獨立的說法，與概念 xxx 同字；'' 表示（聖經語料裏）沒有對應的介系詞。
 // 出處鍵：G#### 希臘文 Strong；H#### 希伯來文；A#### 亞蘭文段落；「~9005」表示必須帶該前綴（如 לִפְנֵי）；「:a」只取該格（g/d/a）。
 
@@ -85,6 +86,7 @@ export const WORDS = {
     with: '與…一同 / 和…一起|yǔ … yìtóng / hé … yìqǐ', without: '沒有… / 在…以外|méiyǒu / zài … yǐwài', by: '藉著…|jièzhe', for: '為… / 替…|wèi / tì',
     instead: '代替…|dàitì', according: '照著… / 按照…|zhàozhe / ànzhào', against: '敵擋… / 反對…|dídǎng / fǎnduì', about: '關於… / 論到…|guānyú / lùndào',
     this: '這 / 這個|zhè / zhège', that_mid: '=that_far', that_far: '那 / 那個|nà / nàge', here: '這裏|zhèlǐ', there: '那裏|nàlǐ', come: '來|lái', go: '去|qù',
+    fromwith: '從…那裏（來） / 從…身邊|cóng … nàlǐ (lái) / cóng … shēnbiān', source: '本於… / 出於…|běnyú / chūyú', unto: '歸於… / 以致… / 為著…|guīyú / yǐzhì / wèizhe', because: '因為… / 因著… / 為…的緣故|yīnwèi / yīnzhe / wèi … de yuángù', basis: '基於… / 靠著… / 憑著…|jīyú / kàozhe / píngzhe', morethan: '超過… / 過於… / 比…更|chāoguò / guòyú / bǐ … gèng', each: '每… / 逐… / 挨…|měi / zhú / āi', except: '除了…以外 / 除…之外|chúle … yǐwài / chú … zhīwài',
   },
   en: {
     in: 'in / inside', on: 'on', above: 'above / over', under: 'under / below', beside: 'beside / next to', near: 'near / close to', far: 'far from',
@@ -96,6 +98,7 @@ export const WORDS = {
     with: 'with', without: 'without / apart from', by: 'by / through / by means of', for: 'for / on behalf of', instead: 'instead of', according: 'according to',
     against: 'against', about: 'about / concerning',
     this: 'this', that_mid: '=that_far', that_far: 'that', here: 'here', there: 'there', come: 'come', go: 'go',
+    fromwith: 'from beside / from with', source: 'out of / of', unto: 'unto / to / for', because: 'because of / for the sake of', basis: 'on the basis of / upon', morethan: 'more than / beyond', each: 'each / every / by', except: 'except / apart from',
   },
   es: {
     in: 'en / dentro de', on: 'sobre / encima de / en', above: 'por encima de / arriba de', under: 'debajo de / bajo', beside: 'al lado de / junto a', near: 'cerca de', far: 'lejos de',
@@ -107,6 +110,7 @@ export const WORDS = {
     with: 'con', without: 'sin', by: 'por / mediante / por medio de', for: 'por / para / a favor de', instead: 'en lugar de / en vez de', according: 'según / conforme a',
     against: 'contra', about: 'sobre / acerca de',
     this: 'este / esta / esto', that_mid: 'ese / esa / eso', that_far: 'aquel / aquella / aquello', here: 'aquí / acá', there: 'allí / allá', come: 'venir', go: 'ir',
+    fromwith: 'de parte de / de junto a', source: 'de / procedente de', unto: 'para / hacia', because: 'por / a causa de', basis: 'sobre la base de / basado en', morethan: 'más que / por encima de', each: 'cada / por', except: 'excepto / salvo / menos',
   },
   fr: {
     in: 'dans', on: 'sur', above: 'au-dessus de', under: 'sous / au-dessous de', beside: 'à côté de', near: 'près de', far: 'loin de',
@@ -118,6 +122,7 @@ export const WORDS = {
     with: 'avec', without: 'sans', by: 'par / au moyen de', for: 'pour / en faveur de', instead: 'au lieu de / à la place de', according: 'selon / d’après',
     against: 'contre', about: 'sur / au sujet de / à propos de',
     this: 'ce / cette …-ci / ceci', that_mid: '=that_far', that_far: 'ce / cette …-là / cela', here: 'ici', there: 'là / là-bas', come: 'venir', go: 'aller',
+    fromwith: 'd’auprès de / de chez', source: 'de / issu de', unto: 'pour / en vue de', because: 'à cause de / en raison de', basis: 'sur la base de / en se fondant sur', morethan: 'plus que / au-delà de', each: 'chaque / par', except: 'sauf / excepté / à part',
   },
   pt: {
     in: 'em / dentro de', on: 'sobre / em cima de', above: 'acima de / por cima de', under: 'debaixo de / sob', beside: 'ao lado de', near: 'perto de', far: 'longe de',
@@ -129,6 +134,7 @@ export const WORDS = {
     with: 'com', without: 'sem', by: 'por / por meio de / mediante', for: 'por / para / em favor de', instead: 'em vez de / em lugar de', according: 'segundo / conforme / de acordo com',
     against: 'contra', about: 'sobre / acerca de',
     this: 'este / esta / isto', that_mid: 'esse / essa / isso', that_far: 'aquele / aquela / aquilo', here: 'aqui / cá', there: 'ali / lá', come: 'vir', go: 'ir',
+    fromwith: 'de junto de / da parte de', source: 'de / proveniente de', unto: 'para / com vista a', because: 'por causa de / por', basis: 'com base em / na base de', morethan: 'mais que / acima de', each: 'cada / por', except: 'exceto / salvo / menos',
   },
   de: {
     in: 'in||+Dat', on: 'auf / an||+Dat', above: 'über||+Dat', under: 'unter||+Dat', beside: 'neben||+Dat', near: 'bei / nahe||+Dat', far: 'weit von||+Dat',
@@ -140,6 +146,7 @@ export const WORDS = {
     with: 'mit||+Dat', without: 'ohne||+Akk', by: 'durch / mittels||+Akk / +Gen', for: 'für||+Akk', instead: 'statt / anstelle||+Gen', according: 'nach / gemäß||+Dat',
     against: 'gegen||+Akk', about: 'über||+Akk',
     this: 'dieser / diese / dieses', that_mid: '=that_far', that_far: 'jener / der … da', here: 'hier', there: 'dort / da', come: 'kommen', go: 'gehen',
+    fromwith: 'von … her / vonseiten||+Dat / +Gen', source: 'aus||+Dat', unto: 'zu / auf … hin||+Dat / +Akk', because: 'wegen / um … willen||+Gen', basis: 'aufgrund / auf||+Gen / +Dat', morethan: 'mehr als / über … hinaus||– / +Akk', each: 'je / pro / jeder', except: 'außer||+Dat',
   },
   it: {
     in: 'in / dentro', on: 'su / sopra', above: 'sopra / al di sopra di', under: 'sotto', beside: 'accanto a / di fianco a', near: 'vicino a', far: 'lontano da',
@@ -151,6 +158,7 @@ export const WORDS = {
     with: 'con', without: 'senza', by: 'per mezzo di / mediante / tramite', for: 'per', instead: 'invece di / al posto di', according: 'secondo',
     against: 'contro', about: 'su / riguardo a / circa',
     this: 'questo / questa', that_mid: '=that_far', that_far: 'quello / quella', here: 'qui / qua', there: 'lì / là', come: 'venire', go: 'andare',
+    fromwith: 'da parte di / da presso', source: 'da / proveniente da', unto: 'per / in vista di', because: 'a causa di / per', basis: 'sulla base di / in base a', morethan: 'più di / oltre', each: 'ogni / per', except: 'tranne / eccetto / salvo',
   },
   ru: {
     in: 'в|v|+Prep', on: 'на|na|+Prep', above: 'над|nad|+Ins', under: 'под|pod|+Ins', beside: 'рядом с|ryadom s|+Ins', near: 'около / возле|okolo / vozle|+Gen', far: 'далеко от|daleko ot|+Gen',
@@ -162,6 +170,7 @@ export const WORDS = {
     with: 'с|s|+Ins', without: 'без|bez|+Gen', by: 'через / посредством|cherez / posredstvom|+Acc / +Gen', for: 'для / за / ради|dlya / za / radi|+Gen / +Acc / +Gen', instead: 'вместо|vmesto|+Gen', according: 'по / согласно|po / soglasno|+Dat',
     against: 'против|protiv|+Gen', about: 'о / об|o / ob|+Prep',
     this: 'этот / эта / это|etot / eta / eto', that_mid: '=that_far', that_far: 'тот / та / то|tot / ta / to', here: 'здесь / тут|zdes’ / tut', there: 'там|tam', come: 'приходить / прийти|prikhodit’ / priyti', go: 'идти / пойти|idti / poyti',
+    fromwith: 'от|ot|+Gen', source: 'из / от|iz / ot|+Gen', unto: 'к / для / в|k / dlya / v|+Dat / +Gen / +Acc', because: 'из-за / ради|iz-za / radi|+Gen', basis: 'на основании / на|na osnovanii / na|+Gen / +Prep', morethan: 'больше чем / сверх|bol’she chem / sverkh|– / +Gen', each: 'по / каждый|po / kazhdyy|+Dat / –', except: 'кроме|krome|+Gen',
   },
   ja: {
     in: '〜の中に|no naka ni', on: '〜の上に|no ue ni', above: '〜の上方に / 〜の真上に|no jōhō ni / no maue ni', under: '〜の下に|no shita ni', beside: '〜の横に / 〜の隣に|no yoko ni / no tonari ni', near: '〜の近くに|no chikaku ni', far: '〜から遠くに|kara tōku ni',
@@ -173,6 +182,7 @@ export const WORDS = {
     with: '〜と一緒に / 〜と共に|to issho ni / to tomo ni', without: '〜なしで|nashi de', by: '〜によって / 〜を通して|ni yotte / o tōshite', for: '〜のために|no tame ni', instead: '〜の代わりに|no kawari ni', according: '〜に従って / 〜によれば|ni shitagatte / ni yoreba',
     against: '〜に逆らって / 〜に反対して|ni sakaratte / ni hantai shite', about: '〜について|ni tsuite',
     this: 'これ / この|kore / kono', that_mid: 'それ / その|sore / sono', that_far: 'あれ / あの|are / ano', here: 'ここ|koko', there: 'あそこ|asoko', come: '来る|kuru', go: '行く|iku',
+    fromwith: '〜のもとから|no moto kara', source: '〜から出て / 〜に由来して|kara dete / ni yurai shite', unto: '〜へと / 〜に至るように / 〜のために|e to / ni itaru yō ni / no tame ni', because: '〜のために / 〜のゆえに|no tame ni / no yue ni', basis: '〜に基づいて / 〜によって|ni motozuite / ni yotte', morethan: '〜より / 〜を超えて|yori / o koete', each: '〜ごとに / 各〜|goto ni / kaku', except: '〜以外 / 〜を除いて|igai / o nozoite',
   },
   ko: {
     in: '… 안에|ane', on: '… 위에|wie', above: '… 위쪽에|wijjoge', under: '… 아래에 / … 밑에|arae / mite', beside: '… 옆에|yeope', near: '… 가까이에 / … 근처에|gakkaie / geuncheoe', far: '…에서 멀리|eseo meolli',
@@ -184,6 +194,7 @@ export const WORDS = {
     with: '…와/과 함께|wa/gwa hamkke', without: '… 없이|eopsi', by: '…(으)로 말미암아 / …을/를 통하여|(eu)ro malmiama / tonghayeo', for: '…을/를 위하여|wihayeo', instead: '… 대신에|daesine', according: '…에 따라 / …대로|e ttara / daero',
     against: '…을/를 대적하여 / …에 반대하여|daejeokhayeo / e bandaehayeo', about: '…에 대하여 / …에 관하여|e daehayeo / e gwanhayeo',
     this: '이 / 이것|i / igeot', that_mid: '그 / 그것|geu / geugeot', that_far: '저 / 저것|jeo / jeogeot', here: '여기|yeogi', there: '저기|jeogi', come: '오다|oda', go: '가다|gada',
+    fromwith: '…에게서 / … 곁에서|egeseo / gyeoteseo', source: '…에게서 나와 / …에서 비롯되어|egeseo nawa / eseo birotdoeeo', unto: '…에게로 / …에 이르도록 / …을/를 위하여|egero / e ireudorok / wihayeo', because: '… 때문에 / …(으)로 말미암아|ttaemune / (eu)ro malmiama', basis: '…에 근거하여 / …을/를 의지하여|e geungeohayeo / uijihayeo', morethan: '…보다 / …을/를 넘어|boda / neomeo', each: '…마다 / 각 …|mada / gak', except: '… 외에 / …을/를 제외하고|oee / jeoehago',
   },
   vi: {
     in: 'trong / ở trong', on: 'trên / ở trên', above: 'phía trên / bên trên', under: 'dưới / ở dưới', beside: 'bên cạnh', near: 'gần', far: 'xa',
@@ -195,6 +206,7 @@ export const WORDS = {
     with: 'với / cùng với', without: 'không có', by: 'bởi / nhờ / qua', for: 'cho / vì', instead: 'thay vì / thay cho', according: 'theo',
     against: 'chống lại', about: 'về',
     this: 'này / cái này', that_mid: 'đó / ấy', that_far: 'kia / cái kia', here: 'đây / ở đây', there: 'kia / ở đằng kia', come: 'đến / tới', go: 'đi',
+    fromwith: 'từ nơi / từ bên', source: 'từ / xuất phát từ', unto: 'để / cho đến / hướng đến', because: 'vì / bởi vì', basis: 'dựa trên / dựa vào', morethan: 'hơn / vượt quá', each: 'mỗi / từng', except: 'trừ / ngoại trừ / ngoài',
   },
   th: {
     in: 'ใน / ข้างใน|nai / khang nai', on: 'บน|bon', above: 'เหนือ|nuea', under: 'ใต้ / ข้างใต้|tai / khang tai', beside: 'ข้าง / ข้าง ๆ|khang / khang-khang', near: 'ใกล้|klâi', far: 'ไกลจาก|klai chak',
@@ -206,6 +218,7 @@ export const WORDS = {
     with: 'กับ / พร้อมกับ|kap / phrom kap', without: 'ปราศจาก / โดยไม่มี|pratsachak / doi mai mi', by: 'โดย / ด้วย / ผ่านทาง|doi / duai / phan thang', for: 'เพื่อ / สำหรับ|phuea / samrap', instead: 'แทน / แทนที่|thaen / thaen thi', according: 'ตาม|tam',
     against: 'ต่อต้าน / ต่อสู้|to tan / to su', about: 'เกี่ยวกับ|kiao kap',
     this: 'นี่ / นี้|nî / níi', that_mid: 'นั่น / นั้น|nân / nán', that_far: 'โน่น / โน้น|nôn / nóon', here: 'ที่นี่|thi ni', there: 'ที่นั่น / ที่โน่น|thi nan / thi non', come: 'มา|ma', go: 'ไป|pai',
+    fromwith: 'มาจาก / จากข้าง|ma chak / chak khang', source: 'มาจาก / ออกมาจาก|ma chak / ok ma chak', unto: 'เพื่อ / จนถึง / ไปสู่|phuea / chon thueng / pai su', because: 'เพราะ / เนื่องจาก|phro / nueang chak', basis: 'บนพื้นฐานของ / โดยอาศัย|bon phuen than khong / doi asai', morethan: 'มากกว่า / เกิน|mak kwa / koen', each: 'ทุก / แต่ละ|thuk / tae la', except: 'ยกเว้น / นอกจาก|yok wen / nok chak',
   },
   id: {
     in: 'di dalam', on: 'di atas', above: 'di atas / di sebelah atas', under: 'di bawah', beside: 'di samping / di sebelah', near: 'dekat / di dekat', far: 'jauh dari',
@@ -217,6 +230,7 @@ export const WORDS = {
     with: 'dengan / bersama', without: 'tanpa', by: 'oleh / melalui / dengan', for: 'untuk / bagi / demi', instead: 'sebagai ganti / alih-alih', according: 'menurut / sesuai dengan',
     against: 'melawan / terhadap', about: 'tentang / mengenai',
     this: 'ini', that_mid: '=that_far', that_far: 'itu', here: 'di sini', there: 'di sana / di situ', come: 'datang', go: 'pergi',
+    fromwith: 'dari sisi / dari pihak', source: 'dari / berasal dari', unto: 'untuk / kepada / hingga menjadi', because: 'karena / oleh karena', basis: 'berdasarkan / atas dasar', morethan: 'lebih dari / melebihi', each: 'setiap / tiap-tiap / per', except: 'kecuali / selain',
   },
   tl: {
     in: 'sa loob ng', on: 'sa ibabaw ng / sa', above: 'sa itaas ng', under: 'sa ilalim ng', beside: 'sa tabi ng', near: 'malapit sa', far: 'malayo sa',
@@ -228,6 +242,7 @@ export const WORDS = {
     with: 'kasama ng / kasama si', without: 'wala / nang walang', by: 'sa pamamagitan ng', for: 'para sa / para kay', instead: 'sa halip na / kapalit ng', according: 'ayon sa / alinsunod sa',
     against: 'laban sa', about: 'tungkol sa',
     this: 'ito', that_mid: 'iyan', that_far: 'iyon', here: 'dito', there: 'doon', come: 'pumarito / dumating', go: 'pumunta / umalis',
+    fromwith: 'mula sa piling ng / mula kay', source: 'mula sa / nagmula sa', unto: 'para sa / tungo sa', because: 'dahil sa / alang-alang sa', basis: 'batay sa / salig sa', morethan: 'higit sa / lampas sa', each: 'bawat / kada', except: 'maliban sa / bukod sa',
   },
   hi: {
     in: '… में / … के अंदर|meṁ / ke andar', on: '… पर / … के ऊपर|par / ke ūpar', above: '… के ऊपर|ke ūpar', under: '… के नीचे|ke nīce', beside: '… के बगल में / … के पास|ke bagal meṁ / ke pās', near: '… के पास / … के निकट|ke pās / ke nikaṭ', far: '… से दूर|se dūr',
@@ -239,6 +254,7 @@ export const WORDS = {
     with: '… के साथ|ke sāth', without: '… के बिना|ke binā', by: '… के द्वारा / … से|ke dvārā / se', for: '… के लिए|ke lie', instead: '… के बजाय / … की जगह|ke bajāy / kī jagah', according: '… के अनुसार|ke anusār',
     against: '… के विरुद्ध / … के ख़िलाफ़|ke viruddh / ke k͟hilāf', about: '… के बारे में|ke bāre meṁ',
     this: 'यह|yah', that_mid: '=that_far', that_far: 'वह|vah', here: 'यहाँ|yahā̃', there: 'वहाँ|vahā̃', come: 'आना|ānā', go: 'जाना|jānā',
+    fromwith: '… के पास से / … की ओर से|ke pās se / kī or se', source: '… से / … में से|se / meṁ se', unto: '… के लिए / … की ओर|ke lie / kī or', because: '… के कारण / … की वजह से|ke kāraṇ / kī vajah se', basis: '… के आधार पर|ke ādhār par', morethan: '… से अधिक / … से बढ़कर|se adhik / se baṛhkar', each: 'हर / प्रति|har / prati', except: '… के सिवा / … को छोड़कर|ke sivā / ko choṛkar',
   },
   bn: {
     in: '… ভিতরে / … মধ্যে|bhitore / modhye|+-এর', on: '… উপরে|upore|+-এর', above: '… উপরে / … ঊর্ধ্বে|upore / ūrdhbe|+-এর', under: '… নিচে|nice|+-এর', beside: '… পাশে|pāshe|+-এর', near: '… কাছে|kāche|+-এর', far: '… থেকে দূরে|theke dūre',
@@ -250,6 +266,7 @@ export const WORDS = {
     with: '… সঙ্গে / … সাথে|songe / sāthe|+-এর', without: '… ছাড়া / … বিনা|chāṛā / binā', by: '… দ্বারা / … মাধ্যমে|dvārā / mādhyome', for: '… জন্য|jonyo|+-এর', instead: '… পরিবর্তে / … বদলে|poriborte / bodole|+-এর', according: '… অনুসারে / … অনুযায়ী|onusāre / onujāyī',
     against: '… বিরুদ্ধে|biruddhe|+-এর', about: '… সম্পর্কে / … বিষয়ে|somporke / bishoye|+-এর',
     this: 'এই / এটা|ei / eṭā', that_mid: '=that_far', that_far: 'ওই / ওটা|oi / oṭā', here: 'এখানে|ekhāne', there: 'ওখানে / সেখানে|okhāne / sekhāne', come: 'আসা|āsā', go: 'যাওয়া|jāoyā',
+    fromwith: '… কাছ থেকে|kāch theke|+-এর', source: '… থেকে / … হতে|theke / hote', unto: '… জন্য / … প্রতি|jonyo / proti|+-এর', because: '… কারণে / … জন্য|kāroṇe / jonyo|+-এর', basis: '… ভিত্তিতে / … উপর নির্ভর করে|bhittite / upor nirbhor kore|+-এর', morethan: '… চেয়ে বেশি / … অতিক্রম করে|ceye beshi / otikrom kore', each: 'প্রতি / প্রত্যেক|proti / protyek', except: '… ছাড়া / … ব্যতীত|chāṛā / byotīto',
   },
   ur: {
     in: '… میں / … کے اندر|meṁ / ke andar', on: '… پر / … کے اوپر|par / ke ūpar', above: '… کے اوپر|ke ūpar', under: '… کے نیچے|ke nīce', beside: '… کے پہلو میں / … کے ساتھ|ke pahlū meṁ / ke sāth', near: '… کے قریب / … کے پاس|ke qarīb / ke pās', far: '… سے دور|se dūr',
@@ -261,6 +278,7 @@ export const WORDS = {
     with: '… کے ساتھ|ke sāth', without: '… کے بغیر|ke baġhair', by: '… کے ذریعے / … سے|ke żarīʿe / se', for: '… کے لیے|ke liye', instead: '… کے بجائے / … کی جگہ|ke bajāe / kī jagah', according: '… کے مطابق|ke mut̤ābiq',
     against: '… کے خلاف|ke k͟hilāf', about: '… کے بارے میں|ke bāre meṁ',
     this: 'یہ|yah', that_mid: '=that_far', that_far: 'وہ|vah', here: 'یہاں|yahāṁ', there: 'وہاں|vahāṁ', come: 'آنا|ānā', go: 'جانا|jānā',
+    fromwith: '… کے پاس سے / … کی طرف سے|ke pās se / kī t̤araf se', source: '… سے / … میں سے|se / meṁ se', unto: '… کے لیے / … کی طرف|ke liye / kī t̤araf', because: '… کی وجہ سے / … کے سبب|kī vajah se / ke sabab', basis: '… کی بنیاد پر|kī bunyād par', morethan: '… سے زیادہ / … سے بڑھ کر|se ziyāda / se baṛh kar', each: 'ہر / فی|har / fī', except: '… کے سوا / … کے علاوہ|ke sivā / ke ʿalāva',
   },
   ar: {
     in: 'فِي / دَاخِلَ|fī / dākhila', on: 'عَلَى|ʿalā', above: 'فَوْقَ|fawqa', under: 'تَحْتَ|taḥta', beside: 'بِجَانِبِ|bi-jānibi', near: 'قُرْبَ / قَرِيب مِنْ|qurba / qarīb min', far: 'بَعِيد عَنْ|baʿīd ʿan',
@@ -272,6 +290,7 @@ export const WORDS = {
     with: 'مَعَ|maʿa', without: 'بِدُونِ / بِلَا|bi-dūni / bi-lā', by: 'بِـ / بِوَاسِطَةِ / عَنْ طَرِيقِ|bi- / bi-wāsiṭati / ʿan ṭarīqi', for: 'لِـ / مِنْ أَجْلِ|li- / min ajli', instead: 'بَدَلًا مِنْ / عِوَضًا عَنْ|badalan min / ʿiwaḍan ʿan', according: 'حَسَبَ / وَفْقًا لِـ|ḥasaba / wafqan li-',
     against: 'ضِدَّ|ḍidda', about: 'عَنْ / حَوْلَ|ʿan / ḥawla',
     this: 'هٰذَا / هٰذِهِ|hādhā / hādhihi', that_mid: '=that_far', that_far: 'ذٰلِكَ / تِلْكَ|dhālika / tilka', here: 'هُنَا|hunā', there: 'هُنَاكَ|hunāka', come: 'جَاءَ / أَتَى|jāʾa / atā', go: 'ذَهَبَ|dhahaba',
+    fromwith: 'مِنْ عِنْدِ / مِنْ لَدُنْ|min ʿindi / min ladun', source: 'مِنْ|min', unto: 'إِلَى / لِـ|ilā / li-', because: 'بِسَبَبِ / مِنْ أَجْلِ|bi-sababi / min ajli', basis: 'عَلَى أَسَاسِ / بِنَاءً عَلَى|ʿalā asāsi / bināʾan ʿalā', morethan: 'أَكْثَرَ مِنْ / فَوْقَ|akthara min / fawqa', each: 'كُلّ / لِكُلِّ|kull / li-kulli', except: 'إِلَّا / سِوَى / مَا عَدَا|illā / siwā / mā ʿadā',
   },
   fa: {
     in: 'در / درونِ / تویِ|dar / darun-e / tu-ye', on: 'رویِ / بر|ru-ye / bar', above: 'بالایِ|bālā-ye', under: 'زیرِ|zir-e', beside: 'کنارِ / پهلویِ|kenār-e / pahlu-ye', near: 'نزدیکِ|nazdik-e', far: 'دور از|dur az',
@@ -283,6 +302,7 @@ export const WORDS = {
     with: 'با|bā', without: 'بدونِ / بی|bedun-e / bi', by: 'به وسیلهٔ / توسطِ / از طریقِ|be vasile-ye / tavassot-e / az tariq-e', for: 'برایِ|barā-ye', instead: 'به جایِ|be jā-ye', according: 'بر طبقِ / مطابقِ|bar tebq-e / motābeq-e',
     against: 'علیهِ / بر ضدِّ|ʿalayh-e / bar zedd-e', about: 'دربارهٔ|darbāre-ye',
     this: 'این|in', that_mid: '=that_far', that_far: 'آن|ān', here: 'اینجا|injā', there: 'آنجا|ānjā', come: 'آمدن|āmadan', go: 'رفتن|raftan',
+    fromwith: 'از نزدِ / از جانبِ|az nazd-e / az jāneb-e', source: 'از|az', unto: 'برایِ / به سویِ|barā-ye / be su-ye', because: 'به خاطرِ / به سببِ|be khāter-e / be sabab-e', basis: 'بر پایهٔ / بر اساسِ|bar pāye-ye / bar asās-e', morethan: 'بیش از / فراتر از|bish az / farātar az', each: 'هر / به ازایِ هر|har / be ezā-ye har', except: 'جز / به جز / مگر|joz / be joz / magar',
   },
   tr: {
     in: '… içinde / …-de||+Gen (-in)', on: '… üstünde / … üzerinde||+Gen', above: '… üzerinde / … yukarısında||+Gen', under: '… altında||+Gen', beside: '… yanında||+Gen', near: '… yakınında / …-e yakın||+Gen / +Dat', far: '…-den uzak||+Abl',
@@ -294,6 +314,7 @@ export const WORDS = {
     with: '… ile / …-le', without: '…-siz / … olmadan', by: '… ile / … aracılığıyla / … tarafından', for: '… için', instead: '… yerine||+Gen', according: '…-e göre||+Dat',
     against: '…-e karşı||+Dat', about: '… hakkında',
     this: 'bu', that_mid: 'şu', that_far: 'o', here: 'burada', there: 'orada / şurada', come: 'gelmek', go: 'gitmek',
+    fromwith: '… yanından / … katından||+Gen', source: '…-den||+Abl', unto: '… için / …-e||– / +Dat', because: '…-den dolayı / … yüzünden / … uğruna', basis: '…-e dayanarak / … temelinde||+Dat / –', morethan: '…-den çok / … ötesinde||+Abl / +Gen', each: 'her / başına', except: '… dışında / … hariç / …-den başka',
   },
   sw: {
     in: 'ndani ya / katika', on: 'juu ya', above: 'juu ya', under: 'chini ya', beside: 'kando ya / pembeni ya', near: 'karibu na', far: 'mbali na',
@@ -305,22 +326,24 @@ export const WORDS = {
     with: 'na / pamoja na', without: 'bila', by: 'kwa / kupitia / kwa njia ya', for: 'kwa ajili ya / kwa', instead: 'badala ya', according: 'kulingana na / kwa mujibu wa',
     against: 'dhidi ya', about: 'kuhusu / juu ya',
     this: 'hiki / huyu / hii', that_mid: 'hicho / huyo / hiyo', that_far: 'kile / yule / ile', here: 'hapa', there: 'pale / kule', come: 'kuja', go: 'kwenda',
+    fromwith: 'kutoka kwa', source: 'kutoka kwa / kutokana na', unto: 'kwa ajili ya / hata', because: 'kwa sababu ya / kwa ajili ya', basis: 'kwa msingi wa / kutegemea', morethan: 'zaidi ya / kuliko', each: 'kila', except: 'isipokuwa / ila',
   },
   grc: {
-    in: 'ἐν|en|+dat.|G1722', on: 'ἐπί|epi|+gen. · +dat.|G1909:gd', above: 'ἐπάνω / ὑπεράνω|epanō / hyperanō|+gen.|G1883,G5231', under: 'ὑπό / ὑποκάτω|hypo / hypokatō|+acc. / +gen.|G5259:a,G5270',
+    in: 'ἐν / ἐντός|en / entos|+dat. / +gen.|G1722,G1787', on: 'ἐπί|epi|+gen. · +dat.|G1909:gd', above: 'ἐπάνω / ὑπεράνω|epanō / hyperanō|+gen.|G1883,G5231', under: 'ὑπό / ὑποκάτω|hypo / hypokatō|+acc. / +gen.|G5259:a,G5270',
     beside: 'παρά|para|+dat.|G3844:d', near: 'ἐγγύς|engys|+gen. · +dat.|G1451', far: 'μακράν / πόρρω|makran / porrō|ἀπό +gen.|G3112,G4206',
-    front: 'ἔμπροσθεν / ἐνώπιον / πρό|emprosthen / enōpion / pro|+gen.|G1715,G1799,G4253', behind: 'ὀπίσω / ὄπισθεν|opisō / opisthen|+gen.|G3694,G3693', between: 'μεταξύ / ἀνὰ μέσον|metaxy / ana meson|+gen.|G3342,G0303',
+    front: 'ἔμπροσθεν / ἐνώπιον / πρό / παρά|emprosthen / enōpion / pro / para|+gen. / +gen. / +gen. / +dat.|G1715,G1799,G4253,G3844:d', behind: 'ὀπίσω / ὄπισθεν|opisō / opisthen|+gen.|G3694,G3693', between: 'μεταξύ / ἀνὰ μέσον|metaxy / ana meson|+gen.|G3342,G0303',
     among: 'ἐν μέσῳ / ἐν|en mesō / en|+gen. / +dat.|G3319,-', around: 'περί / κύκλῳ|peri / kyklō|+acc. / +gen.|G4012:a,G2945', outside: 'ἔξω / ἐκτός|exō / ektos|+gen.|G1854,G1622',
     opposite: 'ἀπέναντι / κατέναντι|apenanti / katenanti|+gen.|G0561,G2713', at: 'ἐπί / πρός / παρά|epi / pros / para|+dat.|G1909:d,G4314:d,G3844:d', beyond: 'πέραν|peran|+gen.|G4008',
-    into: 'εἰς|eis|+acc.|G1519', outof: 'ἐκ / ἐξ|ek / ex|+gen.|G1537,-', onto: 'ἐπί|epi|+acc.|G1909:a', off: 'ἀπό|apo|+gen.|G0575', to: 'πρός|pros|+acc.|G4314:a', from: 'ἀπό / παρά|apo / para|+gen.|G0575,G3844:g',
+    into: 'εἰς|eis|+acc.|G1519', outof: 'ἐκ / ἐξ|ek / ex|+gen.|G1537,-', onto: 'ἐπί|epi|+acc.|G1909:a', off: 'ἀπό|apo|+gen.|G0575', to: 'πρός / εἰς|pros / eis|+acc.|G4314:a,G1519', from: 'ἀπό / παρά|apo / para|+gen.|G0575,G3844:g',
     through: 'διά|dia|+gen.|G1223:g', across: 'διά / εἰς τὸ πέραν|dia / eis to peran|+gen. / –|G1223:g,G4008', along: 'παρά / κατά|para / kata|+acc.|G3844:a,G2596:a', over: 'ὑπέρ|hyper|+acc.|G5228:a',
     up: 'ἀνά / ἄνω|ana / anō|⟦字首 ἀνα-¦prefix ἀνα-⟧ / ⟦副詞¦adverb⟧|G0303,G0507', down: 'κατά / κάτω|kata / katō|+gen. / ⟦副詞¦adverb⟧|G2596:g,G2736', past: 'παρά|para|+acc. ⟦（字首 παρα-）¦(prefix παρα-)⟧|G3844:a',
     upto: 'ἕως / ἄχρι / μέχρι|heōs / achri / mechri|+gen.|G2193,G0891,G3360', follow: 'ὀπίσω|opisō|+gen.|G3694',
     t_before: 'πρό / πρίν|pro / prin|+gen. / –|G4253,G4250', t_after: 'μετά|meta|+acc.|G3326:a', t_during: 'ἐν / διά|en / dia|+dat. / +gen.|G1722,G1223:g', t_until: 'ἕως / ἄχρι / μέχρι|heōs / achri / mechri|+gen.|G2193,G0891,G3360',
     t_since: 'ἀπό / ἐκ|apo / ek|+gen.|G0575,G1537', t_within: 'ἐν / διά|en / dia|+dat. / +gen.|G1722,G1223:g',
-    with: 'σύν / μετά|syn / meta|+dat. / +gen.|G4862,G3326:g', without: 'χωρίς / ἄνευ|chōris / aneu|+gen.|G5565,G0427', by: 'διά / ἐν / ὑπό|dia / en / hypo|+gen. / +dat. / +gen.|G1223:g,G1722,G5259:g',
-    for: 'ὑπέρ / περί|hyper / peri|+gen.|G5228:g,G4012:g', instead: 'ἀντί|anti|+gen.|G0473', according: 'κατά|kata|+acc.|G2596:a', against: 'κατά / πρός|kata / pros|+gen. / +acc.|G2596:g,G4314:a', about: 'περί|peri|+gen.|G4012:g',
+    with: 'σύν / μετά / πρός / παρά|syn / meta / pros / para|+dat. / +gen. / +acc. / +dat.|G4862,G3326:g,G4314:a,G3844:d', without: 'χωρίς / ἄνευ|chōris / aneu|+gen.|G5565,G0427', by: 'διά / ἐν / ὑπό|dia / en / hypo|+gen. / +dat. / +gen.|G1223:g,G1722,G5259:g',
+    for: 'ὑπέρ / περί|hyper / peri|+gen.|G5228:g,G4012:g', instead: 'ἀντί / ὑπέρ|anti / hyper|+gen.|G0473,G5228:g', according: 'κατά|kata|+acc.|G2596:a', against: 'κατά / πρός|kata / pros|+gen. / +acc.|G2596:g,G4314:a', about: 'περί|peri|+gen.|G4012:g',
     this: 'οὗτος / αὕτη / τοῦτο|houtos / hautē / touto||G3778,-,-', that_mid: '=that_far', that_far: 'ἐκεῖνος|ekeinos||G1565', here: 'ὧδε|hōde||G5602', there: 'ἐκεῖ|ekei||G1563', come: 'ἔρχομαι|erchomai||G2064', go: 'πορεύομαι / ὑπάγω|poreuomai / hypagō||G4198,G5217',
+    fromwith: 'παρά|para|+gen.|G3844:g', source: 'ἐκ / ἐξ|ek / ex|+gen.|G1537,-', unto: 'εἰς / πρός|eis / pros|+acc.|G1519,G4314:a', because: 'διά / ἕνεκεν / χάριν|dia / heneken / charin|+acc. / +gen. / +gen.|G1223:a,G1752,G5484', basis: 'ἐπί|epi|+dat.|G1909:d', morethan: 'ὑπέρ / παρά|hyper / para|+acc.|G5228:a,G3844:a', each: 'κατά / ἀνά|kata / ana|+acc.|G2596:a,G0303', except: 'χωρίς / πλήν / ἐκτός / παρεκτός|chōris / plēn / ektos / parektos|+gen.|G5565,G4133,G1622,G3924',
   },
   hbo: {
     in: 'בְּ / בְּתוֹךְ / בְּקֶרֶב|bə- / bətôḵ / bəqereḇ||H9003,H8432~9003,H7130~9003', on: 'עַל|ʿal||H5921', above: 'מֵעַל / מִמַּעַל|mēʿal / mimmaʿal|+ לְ|H5921~9006,H4605', under: 'תַּחַת|taḥaṯ||H8478',
@@ -337,6 +360,7 @@ export const WORDS = {
     with: 'עִם / אֵת|ʿim / ʾēṯ||H5973,H0854', without: 'בְּלִי / בִּלְעֲדֵי|bəlî / bilʿăḏê||H1097,H1107', by: 'בְּ / בְּיַד|bə- / bəyaḏ||H9003,H3027~9003', for: 'לְ / בְּעַד / לְמַעַן|lə- / bəʿaḏ / ləmaʿan||H9005,H1157,H4616',
     instead: 'תַּחַת|taḥaṯ||H8478', according: 'כְּ / עַל־פִּי|kə- / ʿal-pî||H9004,-', against: 'עַל / בְּ|ʿal / bə-||H5921,H9003', about: 'עַל / עַל־דְּבַר|ʿal / ʿal-dəḇar||H5921,-',
     this: 'זֶה / זֹאת|zeh / zōʾṯ||H2088,H2063', that_mid: '=that_far', that_far: 'הַהוּא / הַהִיא|hahûʾ / hahîʾ||H1931~9009,-', here: 'פֹּה / הֲלֹם|pōh / hălōm||H6311,H1988', there: 'שָׁם|šām||H8033', come: 'בּוֹא|bôʾ||H0935', go: 'הָלַךְ|hālaḵ||H1980',
+    fromwith: 'מֵעִם / מֵאֵת|mēʿim / mēʾēṯ||H5973~9006,H0854~9006', source: 'מִן / מִ|min / mi-||H4480,H9006', unto: 'לְ / אֶל|lə- / ʾel||H9005,H0413', because: 'בַּעֲבוּר / בִּגְלַל / מִפְּנֵי|baʿăḇûr / biḡlal / mippənê||H5668,H1558,H6440~9006', basis: 'עַל / עַל־פִּי|ʿal / ʿal-pî||H5921,-', morethan: 'מִן / מֵעַל|min / mēʿal||H4480,-', each: 'יוֹם יוֹם / אִישׁ אִישׁ|yôm yôm / ʾîš ʾîš|⟦重複名詞¦noun repeated⟧', except: 'מִלְּבַד / זוּלַת / בִּלְתִּי|milləḇaḏ / zûlaṯ / biltî||H0905~9006,H2108,H1115',
   },
   arc: {
     in: 'בְּ / בְּגוֹא|bə- / bəḡôʾ||A9003,H1459', on: 'עַל|ʿal||H5922', above: 'עֵלָּא מִן|ʿēllāʾ min||H5924', under: 'תְּחוֹת|təḥôṯ||H8460',
@@ -353,6 +377,7 @@ export const WORDS = {
     with: 'עִם|ʿim||H5974', without: '', by: 'בְּ|bə-||A9003', for: 'לְ / עַל|lə- / ʿal||A9005,H5922',
     instead: '', according: 'כְּ|kə-||A9004', against: 'עַל / לְצַד|ʿal / ləṣaḏ||H5922,H6655', about: 'עַל|ʿal||H5922',
     this: 'דְּנָה / דָּא|dənāh / dāʾ||H1836,H1668', that_mid: '=that_far', that_far: 'דֵּךְ / דִּכֵּן|dēḵ / dikkēn||H1791,H1797', here: 'כָּה|kāh||H3542', there: 'תַּמָּה|tammāh||H8536', come: 'אֲתָה|ʾăṯāh||H0858', go: 'אֲזַל / הֲלַךְ|ʾăzal / hălaḵ||H0236,H1981',
+    fromwith: 'מִן־קֳדָם|min-qŏḏām||H6925', source: 'מִן|min||H4481', unto: 'לְ|lə-||A9005', because: 'כָּל־קֳבֵל|kol-qŏḇēl||H6903', basis: '', morethan: 'מִן|min||H4481', each: '', except: 'לָהֵן|lāhēn||H3861',
   },
   la: {
     in: 'in||+abl.', on: 'in / super||+abl. / +acc.', above: 'super / supra||+acc.', under: 'sub||+abl.', beside: 'iuxta||+acc.', near: 'prope||+acc.', far: 'procul a / procul ab||+abl.',
@@ -364,6 +389,7 @@ export const WORDS = {
     with: 'cum||+abl.', without: 'sine||+abl.', by: 'per / a||+acc. / +abl.', for: 'pro||+abl.', instead: 'pro||+abl.', according: 'secundum||+acc.',
     against: 'contra / adversus||+acc.', about: 'de||+abl.',
     this: 'hic / haec / hoc', that_mid: 'iste / ista / istud', that_far: 'ille / illa / illud', here: 'hic', there: 'illic / ibi', come: 'venire', go: 'ire',
+    fromwith: '=from', source: 'e / ex||+abl.', unto: 'in / ad||+acc.', because: 'propter / ob||+acc.', basis: 'in / ex||+abl.', morethan: 'super / ultra||+acc.', each: 'per||+acc.', except: 'praeter||+acc.',
   },
   eo: {
     in: 'en', on: 'sur', above: 'super', under: 'sub', beside: 'apud / flanke de', near: 'proksime de / apud', far: 'malproksime de',
@@ -375,5 +401,6 @@ export const WORDS = {
     with: 'kun', without: 'sen', by: 'per', for: 'por', instead: 'anstataŭ', according: 'laŭ',
     against: 'kontraŭ', about: 'pri',
     this: 'ĉi tiu / ĉi tio', that_mid: '=that_far', that_far: 'tiu / tio', here: 'ĉi tie', there: 'tie', come: 'veni', go: 'iri',
+    fromwith: 'de ĉe / de apud', source: 'el / de', unto: 'al / por', because: 'pro', basis: 'surbaze de / sur', morethan: 'pli ol / super', each: 'po / ĉiu', except: 'krom / escepte de',
   },
 };
