@@ -1,15 +1,14 @@
 // 主程式：狀態、路由、學習頁／全圖／對照表／更多，以及語言選擇。
-import { Stage } from './stage.js';
-import { OVERVIEW_IDS } from './scenes.js';
+import { lazyStage } from './stage-lazy.js';
 import { LANGS, LANG_GROUPS, LANG_NOTES, WORDS } from './data-langs.js';
-import { CATS, CONCEPTS, NOTES, CASES, CHAINS } from './data-concepts.js';
-import { t, T, gram, hans, num, setUI, getUI, isEn, VERSION, WHATS_NEW, THEMES, IL, PORTAL } from './i18n.js';
-import { setPalette, PALETTES } from './geo.js';
+import { CATS, CONCEPTS, NOTES, CASES, CHAINS, OVERVIEW_IDS } from './data-concepts.js';
+import { t, T, gram, hans, num, setUI, getUI, isEn, loadHans, VERSION, WHATS_NEW, THEMES, IL, PORTAL } from './i18n.js';
+import { setPalette, PALETTES } from './palette.js';
 import { speak, stopSpeak, canSpeak } from './speech.js';
-import { renderQuiz, leaveQuiz } from './quiz.js';
-import { renderOcc } from './occ.js';
-import { renderRef } from './ref.js';
-import { renderCmp } from './cmp.js';
+// 測驗、出處、經節、比較四頁用到才載入（閒著的時候會先備好）
+const PAGES = { quiz: () => import('./quiz.js'), occ: () => import('./occ.js'), ref: () => import('./ref.js'), cmp: () => import('./cmp.js') };
+const mods = {};
+const loadPage = (name) => (mods[name] ? Promise.resolve(mods[name]) : PAGES[name]().then((m) => (mods[name] = m)));
 
 export const $ = (s, r = document) => r.querySelector(s);
 export function h(tag, attrs = {}, ...kids) {
@@ -46,10 +45,10 @@ function applyThemeBase() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', th.bar); document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', th.light ? 'light' : 'dark');
 }
 applyThemeBase();
-function changeTheme(v) { if (v === state.theme) return; state.theme = v; save(); applyThemeBase(); stage.applyTheme(); thumbs.clear(); thumbWait.clear(); renderPanel(); buildThumbs(); }
+function changeTheme(v) { if (v === state.theme) return; state.theme = v; save(); applyThemeBase(); stage.applyTheme(); renderPanel(); }
 
 export let lex = {};
-fetch('data/lex.json').then((r) => r.json()).then((j) => { lex = j; if (route.page === 'learn') renderPanel(); }).catch(() => {});
+const loadLex = () => fetch('data/lex.json').then((r) => r.json()).then((j) => { lex = j; if (route.page === 'learn') renderPanel(); }).catch(() => {});
 
 // ── 詞彙 ──
 /** 取某語言某概念的說法：{none} | {same, alts:[{w,r,g,key}]} */
@@ -89,31 +88,41 @@ export const icon = (n) => h('span', { class: 'ic', html: `<svg viewBox="0 0 24 
 
 // ── 3D 舞台 ──
 const labelText = (k) => t('l.' + k);
-export const stage = new Stage($('#stage'), { labelText, wordFor: (id) => mapWord(state.mapLang, id) });
+export const stage = lazyStage($('#stage'), { labelText, wordFor: (id) => mapWord(state.mapLang, id) }, {
+  onReady() {
+    $('#stageLoad')?.remove(); $('#stage canvas').setAttribute('aria-label', t('dragHint'));
+    $('#stage canvas').addEventListener('pointerdown', () => { $('#dragHint').classList.add('gone'); }, { once: true });
+    setTimeout(() => $('#dragHint').classList.add('gone'), 9000);
+  },
+  onFail() { // 不支援 3D（WebGL 被關掉、瀏覽器太舊）或程式沒載到：其餘照常，舞台換成一段說明
+    const ext = `${location.origin}${location.pathname}?openExternalBrowser=1${location.hash}`;
+    $('#dragHint').classList.add('gone'); $('#stageCtl').hidden = true; $('#stageWrap').classList.add('no3d');
+    fill($('#stage'), h('div', { class: 'no3d', role: 'note' }, h('b', {}, t('no3d.h')), h('p', {}, t('no3d.p')),
+      h('p', {}, h('a', { class: 'btn primary', href: ext, target: '_blank', rel: 'noopener' }, t('inapp.open')), ' ', h('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, t('reload')))));
+  },
+});
 stage.showTags = state.tags; stage.setSpeed(state.speed); stage.setAutoRotate(state.rotate);
 stage.onKey = (k) => { if (k === 'toggle') togglePlay(); else if (route.page === 'learn') step(k === 'next' ? 1 : -1); };
 stage.onPick = (id) => { if (route.page === 'map') go(`#/learn/${id}`); else pickHandler?.(id); };
 let pickHandler = null; export const setPickHandler = (fn) => { pickHandler = fn; };
 
-// 縮圖：閒置時分批畫好
-export const thumbs = new Map(); const thumbWait = new Map();
+// 縮圖：預先畫好的圖檔（thumbs/主題/概念.webp，由 tools/build-thumbs.mjs 產生），捲到才下載；
+// 圖檔拿不到時（很舊的瀏覽器不支援 WebP、離線又還沒快取）才請 3D 舞台現場畫一張
+export const thumbURL = (id) => `thumbs/${state.theme}/${id}.webp`;
+const live = new Map();
+// 網路慢的時候讓 3D 先下載：縮圖和希臘文／希伯來文字型等舞台好了才開始抓（最多等 2.5 秒；這一頁沒有舞台就不等）
+let assetsGo = false; const held = [];
+function releaseAssets() {
+  if (assetsGo) return; assetsGo = true;
+  for (const [img, id] of held.splice(0)) if (img.isConnected) img.src = thumbURL(id);
+  document.head.append(h('link', { rel: 'stylesheet', href: 'css/fonts.css' }));
+}
 export function thumbImg(id, cls = 'thumb') {
-  const img = h('img', { class: cls, alt: '', width: 84, height: 84, loading: 'lazy' });
-  if (thumbs.has(id)) img.src = thumbs.get(id); else { if (!thumbWait.has(id)) thumbWait.set(id, []); thumbWait.get(id).push(img); }
+  const img = h('img', { class: cls, alt: '', width: 84, height: 84, loading: 'lazy', decoding: 'async' });
+  if (assetsGo) img.src = thumbURL(id); else held.push([img, id]);
+  img.addEventListener('error', () => { const k = `${state.theme}|${id}`; stage.whenReady().then((s) => { if (!s) return; if (!live.has(k)) live.set(k, s.thumb(id, 168)); img.src = live.get(k); }); }, { once: true });
   return img;
 }
-let thumbGen = 0;
-function buildThumbs() {
-  const gen = ++thumbGen; const todo = IDS.filter((id) => !thumbs.has(id)); let i = 0;
-  const stepFn = () => {
-    if (gen !== thumbGen) return; // 換了主題：舊的一輪停下來
-    if (stage.busy) { setTimeout(stepFn, 300); return; }
-    for (let n = 0; n < 3 && i < todo.length; n++, i++) { const id = todo[i]; try { const url = stage.thumb(id, 168); thumbs.set(id, url); (thumbWait.get(id) || []).forEach((im) => { im.src = url; }); thumbWait.delete(id); } catch (e) { console.warn(e); } }
-    if (i < todo.length) setTimeout(stepFn, 30);
-  };
-  setTimeout(stepFn, 350);
-}
-
 function togglePlay() { stage.setPaused(!stage.paused); syncControls(); }
 function syncControls() {
   const p = $('#cPlay'); fill(p, icon(stage.paused ? 'play' : 'pause')); p.title = t(stage.paused ? 'c.play' : 'c.pause'); p.setAttribute('aria-label', p.title);
@@ -129,7 +138,7 @@ function buildControls() {
     btn('cTags', 'tag', 'c.tags', () => { state.tags = !state.tags; stage.setTags(state.tags); save(); syncControls(); }),
     btn('cView', 'cube', 'c.view', () => { viewIx = (viewIx + 1) % VIEWS.length; if (VIEWS[viewIx] === 'iso') stage.resetView(); else stage.view(VIEWS[viewIx]); toast(t('v.' + VIEWS[viewIx])); }),
     btn('cReset', 'home', 'c.reset', () => { viewIx = 0; stage.resetView(); }),
-    btn('cShot', 'cam', 'c.shot', () => { const a = h('a', { href: stage.snapshot(), download: `prepositions-${route.page === 'map' ? 'map' : state.id}.png` }); a.click(); }),
+    btn('cShot', 'cam', 'c.shot', () => { const url = stage.snapshot(); if (!url) return; const a = h('a', { href: url, download: `prepositions-${route.page === 'map' ? 'map' : state.id}.png` }); a.click(); }),
     btn('cFull', 'full', 'c.full', () => { const el = $('#stageWrap'); if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.().catch(() => {}); }),
   );
   syncControls();
@@ -141,12 +150,14 @@ export function go(hash) { if (location.hash === hash) onRoute(); else location.
 function parse() {
   const [path, qs = ''] = (location.hash.replace(/^#\/?/, '') || 'learn').split('?'); const [page, ...rest] = path.split('/');
   const q = Object.fromEntries(new URLSearchParams(qs));
-  return { page: ['learn', 'map', 'ref', 'table', 'cmp', 'quiz', 'occ', 'more'].includes(page) ? page : 'learn', arg: rest.length ? decodeURIComponent(rest.join('/')) : null, q };
+  let arg = null; if (rest.length) { try { arg = decodeURIComponent(rest.join('/')); } catch { arg = null; } } // 網址裏的 % 寫壞了就當作沒帶參數
+  if (arg && (arg.length > 120 || /[\\<>"'`]|\.\./.test(arg))) arg = null;
+  return { page: ['learn', 'map', 'ref', 'table', 'cmp', 'quiz', 'occ', 'more'].includes(page) ? page : 'learn', arg, q };
 }
 let lastPage = null;
 function onRoute() {
   const r = parse(); Object.assign(route, r); stopSpeak();
-  if (lastPage === 'quiz' && r.page !== 'quiz') leaveQuiz();
+  if (lastPage === 'quiz' && r.page !== 'quiz') mods.quiz?.leaveQuiz();
   if (r.q.l) { const ls = r.q.l.split(',').filter((c) => LANG[c]); if (ls.length) { state.langs = ls; save(); } }
   if (r.page === 'learn' && r.arg && CONCEPT[r.arg]) { state.id = r.arg; state.cat = CONCEPT[r.arg].cat; save(); }
   const showStage = ['learn', 'map', 'quiz', 'ref'].includes(r.page);
@@ -159,16 +170,23 @@ function onRoute() {
 }
 function loadMap() { if (!state.langs.includes(state.mapLang)) state.mapLang = state.langs[0]; stage.loadOverview(OVERVIEW_IDS.filter((id) => shortWord(state.mapLang, id))); }
 
+let panelSeq = 0;
 function renderPanel() {
-  const p = $('#panel'); const pg = route.page;
+  const p = $('#panel'); const pg = route.page; const seq = ++panelSeq;
   if (pg === 'learn') fill(p, renderLearn(), footer());
   else if (pg === 'map') fill(p, renderMap(), footer());
   else if (pg === 'table') fill(p, renderTable(), footer());
-  else if (pg === 'quiz') { fill(p, ); renderQuiz(p); p.append(footer()); }
-  else if (pg === 'occ') { fill(p, ); renderOcc(p, route.arg, route.q); p.append(footer()); }
-  else if (pg === 'ref') { fill(p, footer()); renderRef(p, route.arg); }
-  else if (pg === 'cmp') { fill(p, footer()); renderCmp(p, route.arg); }
-  else fill(p, renderMore(), footer());
+  else if (PAGES[pg]) {
+    const draw = (m) => {
+      if (pg === 'quiz') { fill(p); m.renderQuiz(p); p.append(footer()); } else if (pg === 'occ') { fill(p); m.renderOcc(p, route.arg, route.q); p.append(footer()); }
+      else if (pg === 'ref') { fill(p, footer()); m.renderRef(p, route.arg); } else { fill(p, footer()); m.renderCmp(p, route.arg); }
+    };
+    if (mods[pg]) draw(mods[pg]);
+    else {
+      fill(p, h('p', { class: 'small pageload', role: 'status' }, t('occ.loading')), footer());
+      loadPage(pg).then((m) => { if (seq === panelSeq) draw(m); }, () => { if (seq === panelSeq) fill(p, h('p', { class: 'warn' }, t('page.fail')), h('p', {}, h('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, t('reload'))), footer()); });
+    }
+  } else fill(p, renderMore(), footer());
 }
 export const footer = () => h('footer', { class: 'foot' }, `${t('app')} · v${VERSION}`);
 
@@ -272,7 +290,10 @@ function renderMore() {
     h('h2', {}, t('more.sources')), h('ul', {}, ['more.src1', 'more.src2', 'more.src3', 'more.src4'].map((k) => h('li', {}, t(k)))),
     h('h2', {}, t('more.links')), h('p', {}, h('a', { class: 'btn', href: IL, target: '_blank', rel: 'noopener' }, t('more.il')), ' ', h('a', { class: 'btn', href: PORTAL, target: '_blank', rel: 'noopener' }, t('more.portal'))));
 }
-function changeUI(v) { state.ui = v; save(); setUI(v); applyChrome(); stage.refreshLabels(); if (route.page === 'learn') stage.load(state.id); renderPanel(); showInApp(); }
+function changeUI(v) {
+  const apply = () => { state.ui = v; save(); setUI(v); applyChrome(); stage.refreshLabels(); if (route.page === 'learn') stage.load(state.id); renderPanel(); showInApp(); };
+  if (v === 'zh-Hans') loadHans().then(apply, apply); else apply(); // 簡體字表用到才載入
+}
 
 // ── 語言選擇 ──
 export function sheet(content, { onClose } = {}) {
@@ -299,7 +320,7 @@ function applyChrome() {
   $('#brandText').textContent = t('app'); fill($('#btnLangs'), icon('globe'), h('span', {}, `${t('langs')} ${state.langs.length}`)); $('#btnLangs').title = t('pickLangs');
   $('#uiSel').value = state.ui; $('#dragHint').textContent = t('dragHint'); fill($('#btnTheme'), icon('palette')); $('#btnTheme').title = t('more.theme'); $('#btnTheme').setAttribute('aria-label', t('more.theme'));
   document.querySelectorAll('.tabs a').forEach((a) => { fill(a, icon(a.dataset.page), h('span', {}, t('tab.' + a.dataset.page))); });
-  $('#stage canvas').setAttribute('aria-label', t('dragHint')); buildControls();
+  $('#stage canvas')?.setAttribute('aria-label', t('dragHint')); buildControls();
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('tagline'));
 }
 
@@ -309,10 +330,6 @@ $('#uiSel').addEventListener('change', (e) => changeUI(e.target.value));
 $('#btnTheme').addEventListener('click', () => { const n = THEMES[(THEMES.findIndex((x) => x.id === state.theme) + 1) % THEMES.length]; changeTheme(n.id); toast(`${t('more.theme')}：${T(n)}`); });
 addEventListener('hashchange', onRoute);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sheet').hidden) $('#sheet .x')?.click(); });
-$('#stage canvas').addEventListener('pointerdown', () => { $('#dragHint').classList.add('gone'); }, { once: true });
-setTimeout(() => $('#dragHint').classList.add('gone'), 9000);
-applyChrome(); onRoute(); buildThumbs();
-if (!state.seen) openLangSheet();
 // App 內建瀏覽器（LINE 等）：發音、麥克風常常不能用，給一條提示和「改用瀏覽器開啟」
 const UA = navigator.userAgent || ''; const inApp = /\bLine\//i.test(UA) ? 'line' : /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(UA) ? 'other' : '';
 function showInApp() {
@@ -322,12 +339,27 @@ function showInApp() {
     h('button', { type: 'button', 'aria-label': t('close'), onclick: () => { state.inAppOk = true; save(); bar.hidden = true; } }, '×'));
   bar.hidden = false;
 }
-showInApp();
 if (/[?&]openExternalBrowser=/.test(location.search) && !inApp) history.replaceState(null, '', location.pathname + location.hash); // 已經在外部瀏覽器了，把參數拿掉
-window.__ready = true; $('#boot').hidden = true;
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+// 先把文字畫面畫出來；3D（three.js）、小字典、其餘頁面、離線快取都排在後面，不擋第一個畫面
+const idle = (fn, ms = 1200) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: ms + 1500 }) : setTimeout(fn, ms));
+function start() {
+  applyChrome(); onRoute();
+  if (!state.seen) openLangSheet();
+  showInApp();
+  window.__ready = true; $('#boot').hidden = true;
+  let began = false; const rest = () => {
+    if (began) return; began = true; loadLex();
+    if ($('#stageWrap').hidden) releaseAssets(); else setTimeout(releaseAssets, 2500);
+    stage.whenReady().then(releaseAssets);
+    stage.whenReady().then(() => idle(() => { Object.keys(PAGES).forEach((k) => loadPage(k).catch(() => {})); registerSW(); }));
+  };
+  requestAnimationFrame(() => setTimeout(rest, 0)); setTimeout(rest, 800); // 分頁在背景時 requestAnimationFrame 不會跑，所以另外保底
+}
+function registerSW() {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
   // 有新版時：剛打開不久就自動換成新版，免得一直看到舊的；已經用了一陣子就只提示
   const had = !!navigator.serviceWorker.controller, t0 = Date.now(); let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || reloaded) return; reloaded = true; if (Date.now() - t0 < 20000 && route.page !== 'quiz') location.reload(); else toast(t('newVersion')); });
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+if (getUI() === 'zh-Hans') loadHans().then(start, start); else start();

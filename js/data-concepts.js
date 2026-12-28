@@ -455,3 +455,6 @@ export const FEATS = {
 };
 // 常被拿來比的幾組
 export const CMP_SETS = [['in', 'into'], ['on', 'above', 'over'], ['from', 'outof', 'fromwith'], ['to', 'into', 'unto'], ['through', 'across', 'over', 'along'], ['by', 'because', 'basis'], ['between', 'among'], ['front', 't_before'], ['with', 'beside', 'fromwith']];
+
+// 「全圖」裏擺出來的概念（方塊四周的位置與路徑）
+export const OVERVIEW_IDS = ['in', 'on', 'above', 'under', 'beside', 'near', 'front', 'behind', 'around', 'into', 'outof', 'to', 'from', 'through', 'onto', 'off', 'up', 'down', 'past'];

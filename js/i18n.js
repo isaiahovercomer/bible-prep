@@ -1,7 +1,9 @@
 // 介面文字：繁體中文（zh）與英文（en）。簡體中文由 tools/build-hans.mjs 自動轉出（gen-hans.js）。
-import { HANS } from './gen-hans.js';
+// 簡體字表（gen-hans.js）不小，只有簡體介面才載入
+let HANS = null, hansP = null;
+export const loadHans = () => hansP || (hansP = import('./gen-hans.js').then((m) => { HANS = m.HANS; }).catch((e) => { hansP = null; throw e; }));
 
-export const VERSION = '1.5.0';
+export const VERSION = '1.6.0';
 export const IL = 'https://interlinear-bible-bcq.pages.dev/'; // 原文對照聖經（經節視窗的按鈕連到這裏）
 export const PORTAL = 'https://isaiahovercomer.github.io/';
 
@@ -106,6 +108,10 @@ export const STR = {
   'occ.books': ['各卷書的出處', 'By book'],
   'occ.open': ['在原文聖經開啟（可對照恢復本）', 'Open in the Interlinear Bible (with the Recovery Version)'],
   'occ.loading': ['載入中…', 'Loading…'],
+  'page.fail': ['這一頁沒有載入完成，請檢查網路後再試一次。', 'This page did not finish loading. Please check your connection and try again.'], reload: ['重新載入', 'Reload'],
+  'stage.loading': ['3D 動畫載入中…', 'Loading the 3D animation…'],
+  'no3d.h': ['這裏不能顯示 3D 動畫', '3D animation cannot be shown here'],
+  'no3d.p': ['這個瀏覽器關閉了或不支援 3D 繪圖（WebGL）。文字、發音、經節查詢和比較都可以照常使用；要看動畫請改用 Chrome 或 Safari 開啟。', '3D graphics (WebGL) is turned off or not supported in this browser. Words, pronunciation, verse lookup and comparison still work; to see the animations, open this page in Chrome or Safari.'],
   'occ.fail': ['這一節暫時讀不到，請稍後再試。', 'This verse could not be loaded. Please try again later.'],
   'occ.tap': ['點一節看逐字的原文，這個字會標出來。', 'Tap a reference to read the verse word by word in the original, with this word marked.'],
   'occ.back': ['回到動畫', 'Back to the animation'],
@@ -141,6 +147,11 @@ export const THEMES = [
   { id: 'pop', zh: '可愛科普', en: 'Cute science', sub: { zh: '淺色・可愛', en: 'light · cute' }, bar: '#fff8f3', light: true, sw: ['#d6f1fd', '#54c4f0', '#ffb703'] },
 ];
 export const WHATS_NEW = [
+  { v: '1.6.0', date: '2026-12-29', items: [
+    ['打開快很多：文字先出現，3D 動畫隨後就到；小圖預先畫好，一打開不再卡住。', 'Opens much faster: the words appear first and the 3D animation follows; thumbnails are pre-drawn, so the page no longer stutters on opening.'],
+    ['不能顯示 3D 的瀏覽器也能用了：文字、發音、經節查詢、比較都照常，只有動畫的位置換成一段說明。', 'Browsers that cannot show 3D can now use the site too: words, pronunciation, verse lookup and comparison all work; only the animation is replaced by a short note.'],
+    ['按鈕加大、更好按；淺色主題的字更清楚；「全圖」的標籤不再互相擋住。', 'Bigger, easier buttons; clearer text in the light themes; labels on the overview map no longer cover one another.'],
+  ] },
   { v: '1.5.0', date: '2026-12-27', items: [
     ['新增「經節」頁：選書卷、章、節，或直接輸入「彼前一2」「約3:16」，就列出這一節裏的介系詞，點了上面播放它的動畫。', 'New “Verse” page: choose a book, chapter and verse — or type “John 3:16” — to list the prepositions in that verse and play their animations.'],
     ['用介系詞作字首組成的字也會標出來並拆開：例如彼前一2「先見」πρόγνωσις ＝ πρό ＋ γινώσκω，彼後一2「充分認識」ἐπίγνωσις ＝ ἐπί ＋ γινώσκω；新約共收 1,500 多個這樣的字，附字根、恢復本常見譯法，並連到那個介系詞的動畫和所有出處。', 'Words built on a prepositional prefix are marked and taken apart — πρόγνωσις = πρό + γινώσκω (1 Pet. 1:2), ἐπίγνωσις = ἐπί + γινώσκω (2 Pet. 1:2); over 1,500 such New Testament words, each linked to the preposition’s animation and occurrences.'],
@@ -176,7 +187,7 @@ let ui = 'zh-Hant';
 export const getUI = () => ui;
 export const setUI = (v) => { ui = v; document.documentElement.lang = v; };
 export const isEn = () => ui === 'en';
-export const hans = (s) => (ui === 'zh-Hans' ? (HANS[s] ?? s) : s);
+export const hans = (s) => (ui === 'zh-Hans' && HANS ? (HANS[s] ?? s) : s);
 const fill = (s, a) => s.replace(/\{(\d)\}/g, (_, i) => a[+i] ?? '');
 /** 介面字串 */
 export function t(key, ...a) { const e = STR[key]; if (!e) return key; return fill(ui === 'en' ? e[1] : hans(e[0]), a); }

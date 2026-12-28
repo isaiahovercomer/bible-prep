@@ -24,6 +24,7 @@ export async function renderOcc(panel, key, q = {}) {
   const root = h('div', { class: 'page occp' }, h('p', { class: 'lead' }, t('occ.loading'))); add(panel, root);
   const back = h('a', { class: 'link back', href: `#/learn/${CONCEPT[q.from] ? q.from : state.id}` }, icon('left'), t('occ.back'));
   let data;
+  if (!/^[A-Za-z0-9~_:+-]{1,40}$/.test(key || '')) { fill(root, back, h('p', { class: 'warn' }, t('occ.none'))); return; } // 網址帶來的字只收編號的寫法，才拿去組檔名
   try { [data, books] = await Promise.all([getJSON(`data/occ/${fileOf(key || '')}.json`), books || getJSON('data/books.json')]); } catch { fill(root, back, h('p', { class: 'warn' }, t('occ.none'))); return; }
   if (route.page !== 'occ' || route.arg !== key) return;
   const B = Object.fromEntries(books.map((b) => [b.osis, b]));
