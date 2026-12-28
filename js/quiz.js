@@ -1,7 +1,6 @@
 // 測驗：六種題型。動畫、全圖與發音都沿用學習頁的零件。
 import { h, fill, add, state, save, stage, entry, mapWord, LANG, CONCEPT, IDS, langName, say, thumbImg, toast, setPickHandler, altsView, icon } from './app.js';
-import { CATS } from './data-concepts.js';
-import { OVERVIEW_IDS } from './scenes.js';
+import { CATS, OVERVIEW_IDS } from './data-concepts.js';
 import { t, T } from './i18n.js';
 import { canListen, listen, fold, sayable, stopSpeak } from './speech.js';
 

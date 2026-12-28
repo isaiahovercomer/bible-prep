@@ -279,4 +279,4 @@ export function OVERVIEW(k, ids) {
   }
   k.frame = { target: [0, Y, 0], dist: 12.2, wide: 1.22 };
 }
-export const OVERVIEW_IDS = ['in', 'on', 'above', 'under', 'beside', 'near', 'front', 'behind', 'around', 'into', 'outof', 'to', 'from', 'through', 'onto', 'off', 'up', 'down', 'past'];
+export { OVERVIEW_IDS } from './data-concepts.js';

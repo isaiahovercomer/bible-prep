@@ -1,3 +1,15 @@
+# 安全標頭（全站）
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=(), bluetooth=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# 快取：網頁與程式每次都向伺服器確認（沒改就只回一行 304，很快），才不會新舊版本的檔案混在一起；
+# 離線與第二次以後的速度交給 sw.js。不常變動的大檔（three.js、字型、縮圖、資料）放久一點。
 /
   Cache-Control: no-cache
 /index.html
@@ -7,11 +19,13 @@
 /manifest.webmanifest
   Cache-Control: no-cache
 /js/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 /css/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 /data/*
   Cache-Control: public, max-age=3600
+/thumbs/*
+  Cache-Control: public, max-age=86400
 /vendor/*
   Cache-Control: public, max-age=2592000
 /fonts/*

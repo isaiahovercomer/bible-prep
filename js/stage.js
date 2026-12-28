@@ -1,5 +1,5 @@
 // 3D 舞台：three.js 場景、鏡頭操作（滑鼠／觸控／鍵盤）、循環動畫、標籤、縮圖、點選。
-import * as THREE from '../vendor/three.module.min.js';
+import * as THREE from '../vendor/three.custom.min.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { SCENES, OVERVIEW } from './scenes.js';
 
@@ -148,6 +148,8 @@ export class Kit {
   dispose() { this.g.traverse((o) => { o.geometry?.dispose?.(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach((x) => x.dispose()); }); this.g.removeFromParent(); }
 }
 
+// 全圖標籤互相擋到時，依序試這些位移（橫向單位＝半個標籤寬，直向單位＝一個標籤高）
+const LABEL_SHIFTS = [[0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [0, 2], [1, 0], [-1, 0], [1, -2], [-1, -2], [1, 2], [-1, 2], [0, -3], [0, 3]];
 export class Stage {
   constructor(el, { labelText, wordFor } = {}) {
     this.el = el; this.labelText = labelText || ((k) => k); this.wordFor = wordFor || ((id) => id);
@@ -266,9 +268,11 @@ export class Stage {
     if (this.mode === 'overview') { // 全圖的標籤多：由近到遠排，重疊的往上或往下讓開
       const placed = []; items.sort((a, b) => a.z - b.z);
       for (const it of items) {
-        const w = it.d._w || (it.d._w = it.d.offsetWidth), hh = it.d._h || (it.d._h = it.d.offsetHeight); const x = it.s.x; let y = it.s.y;
-        for (let n = 0; n < 8; n++) { const hit = placed.find((r) => Math.abs(r.x - x) < (r.w + w) / 2 + 3 && Math.abs(r.y - y) < (r.h + hh) / 2 + 2); if (!hit) break; y = y <= hit.y ? hit.y - (hit.h + hh) / 2 - 3 : hit.y + (hit.h + hh) / 2 + 3; }
-        placed.push({ x, y, w, h: hh }); it.s.y = y;
+        const w = it.d._w || (it.d._w = it.d.offsetWidth), hh = it.d._h || (it.d._h = it.d.offsetHeight); const x0 = it.s.x, y0 = it.s.y, sx = w / 2 + 4, sy = hh + 3;
+        const free = (x, y) => !placed.some((r) => Math.abs(r.x - x) < (r.w + w) / 2 + 3 && Math.abs(r.y - y) < (r.h + hh) / 2 + 2);
+        let x = x0, y = y0;
+        if (!free(x, y)) for (const [dx, dy] of LABEL_SHIFTS) { const cx = x0 + dx * sx, cy = y0 + dy * sy; if (free(cx, cy)) { x = cx; y = cy; break; } } // 由近的位置試到遠的，找到不擋別人的就用
+        placed.push({ x, y, w, h: hh }); it.s.x = x; it.s.y = y;
       }
     }
     for (const it of items) it.d.style.transform = `translate(-50%,-50%) translate(${it.s.x.toFixed(1)}px,${it.s.y.toFixed(1)}px)`;
@@ -282,7 +286,7 @@ export class Stage {
     this._keysStep(dt); this.controls.update(); this._tick(dt); this.render();
   }
   // 把某個概念的場景畫成小圖（靜止在動作中段）
-  thumb(id, px = 168, phase = 0.6) {
+  thumb(id, px = 168, phase = 0.6, type = 'image/webp', quality = 0.82) {
     const fn = SCENES[id]; if (!fn) return '';
     const keep = { kit: this.kit, pos: this.camera.position.clone(), tgt: this.controls.target.clone(), aspect: this.camera.aspect };
     if (keep.kit) this.scene.remove(keep.kit.g);
@@ -290,7 +294,7 @@ export class Stage {
     this.renderer.setPixelRatio(1); this.renderer.setSize(px, px, false); this.camera.aspect = 1; this.camera.updateProjectionMatrix();
     const t = toV(kit.frame.target); this.camera.position.copy(t).addScaledVector(DEFAULT_DIR, kit.frame.dist * 0.74); this.camera.lookAt(t);
     kit.update(phase); this.rim.visible = false; this.renderer.render(this.scene, this.camera); this.rim.visible = true;
-    const url = this.canvas.toDataURL('image/webp', 0.82);
+    const url = this.canvas.toDataURL(type, quality);
     kit.dispose(); if (keep.kit) this.scene.add(keep.kit.g);
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.renderer.setSize(this.w, this.h, false); this.camera.aspect = keep.aspect; this.camera.updateProjectionMatrix();
     this.camera.position.copy(keep.pos); this.controls.target.copy(keep.tgt); this.camera.lookAt(keep.tgt);

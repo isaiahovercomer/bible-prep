@@ -1,12 +1,16 @@
 // 「比較」頁：把兩到四個介系詞（概念）擺在一起——圖並排、逐項標出相同與不同、各語言用的是不是同一個字，
 // 還可以整頁存成一張圖片。
-import { h, fill, CONCEPT, LANG, entry, state, save, stage, go, toast, sheet, say, langName, thumbs } from './app.js';
+import { h, fill, CONCEPT, LANG, entry, state, save, stage, go, toast, sheet, say, langName, thumbURL } from './app.js';
 import { t, T, isEn, getUI } from './i18n.js';
 import { CATS, CONCEPTS, FEAT_DIMS, FEAT_VALS, FEATS, CMP_SETS } from './data-concepts.js';
 
 const MAX = 4;
 const big = new Map(); // 大張的圖（換主題就重畫）
-function picture(id, px = 420) { const k = `${state.theme}|${id}|${px}`; if (!big.has(k)) { try { big.set(k, stage.thumb(id, px, 0.6)); } catch { big.set(k, thumbs.get(id) || ''); } } return big.get(k); }
+// 3D 舞台還沒載好（或這個瀏覽器不能畫 3D）時，先用預先畫好的小圖
+function picture(id, px = 420) {
+  if (!stage.isReady) return thumbURL(id);
+  const k = `${state.theme}|${id}|${px}`; if (!big.has(k)) { try { big.set(k, stage.thumb(id, px, 0.6) || thumbURL(id)); } catch { big.set(k, thumbURL(id)); } } return big.get(k);
+}
 const feats = (id) => (FEATS[id] || '').split(' ');
 const fval = (di, v) => T(FEAT_VALS[FEAT_DIMS[di].id][v] || ['—', '—']);
 const words = (code, id) => { const e = entry(code, id); return e.none ? [] : e.alts.map((a) => a.w); };
@@ -38,6 +42,7 @@ export function renderCmp(root, arg) {
 
   // 圖並排
   const pics = h('div', { class: `cmpgrid n${ids.length}` }, ids.map((id) => h('a', { class: 'cmpcol', href: `#/learn/${id}`, title: t('cmp.open') }, h('img', { class: 'cmppic', alt: '', src: picture(id) }), h('b', {}, T(CONCEPT[id])), h('small', {}, T(CONCEPT[id].def)))));
+  if (!stage.isReady) stage.whenReady().then((s) => { if (s && pics.isConnected) pics.querySelectorAll('img.cmppic').forEach((im, k) => { im.src = picture(ids[k]); }); }); // 舞台載好後換成大張的圖
 
   // 逐項對照
   const legend = h('p', { class: 'cmplegend' }, h('i', { class: 'k same' }), t('cmp.same'), h('i', { class: 'k diff' }), t('cmp.diff'));

@@ -1,0 +1,3 @@
+/* 希臘文、希伯來文的字型：不擋第一個畫面，等 3D 舞台好了才由 js/app.js 載入（之前先用系統字型顯示） */
+@font-face{font-family:"IL Greek";src:url(../fonts/ILGreek-Regular.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF,U+0300-036F}
+@font-face{font-family:"IL Hebrew";src:url(../fonts/ILHebrew-Regular.woff2) format("woff2");font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
