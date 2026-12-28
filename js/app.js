@@ -5,6 +5,9 @@ import { CATS, CONCEPTS, NOTES, CASES, CHAINS, OVERVIEW_IDS } from './data-conce
 import { t, T, gram, hans, num, setUI, getUI, isEn, loadHans, VERSION, WHATS_NEW, THEMES, IL, PORTAL } from './i18n.js';
 import { setPalette, PALETTES } from './palette.js';
 import { speak, stopSpeak, canSpeak } from './speech.js';
+// 執行到這裏，文字畫面要用的檔案都到齊了，這時才開始下載 3D 那一包（three.js 等）：
+// 慢的網路上不跟前面的檔案搶頻寬，文字先出來；快的網路上只差幾十毫秒
+for (const u of ['vendor/three.custom.min.js', 'js/stage.js', 'js/scenes.js', 'js/geo.js', 'vendor/OrbitControls.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: u }));
 // 測驗、出處、經節、比較四頁用到才載入（閒著的時候會先備好）
 const PAGES = { quiz: () => import('./quiz.js'), occ: () => import('./occ.js'), ref: () => import('./ref.js'), cmp: () => import('./cmp.js') };
 const mods = {};

@@ -12,7 +12,7 @@ export function lazyStage(el, opts = {}, { onReady, onFail } = {}) {
     get isReady() { return !!real; }, get failed() { return failed; },
     /** 開始載入（只會載一次）；回傳的 Promise 一定會完成：成功給舞台，失敗給 null */
     whenReady() {
-      return promise || (promise = import('./stage.js').then(({ Stage }) => {
+      return promise || (promise = import('./stage.js').then((m) => new Promise((r) => setTimeout(() => r(m), 0))).then(({ Stage }) => { // three.js 剛執行完，先讓畫面喘口氣再建舞台
         const s = new Stage(el, opts); for (const k of PROPS) s[k] = props[k];
         for (const [name, args] of queue) s[name](...args); queue.length = 0;
         real = s; onReady?.(s); return s;
